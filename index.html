@@ -3,7 +3,12 @@
 <head>
 <meta charset="utf-8">
 <title>Pendências do casal</title>
-<meta name="claude:search" content="Lista de pendências compartilhada de um casal, com uma aba para cada um. Um pede receitas com link e o outro pede consertos e construções, cada pedido com ordem de urgência, prazo, cobranças e desculpas bem-humoradas. Quem cobra decide se aceita a desculpa, e tudo vira pontos num placar. Só um cria, confirma e avalia as tarefas do outro. Visual ilustrado: cozinha rosa de um lado, oficina de madeira do outro. Também serve como quadro de tarefas, to-do list a dois.">
+<meta name="description" content="Quem pede, quem faz e quem dá desculpa.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Pendências do casal">
+<meta property="og:description" content="Quem pede, quem faz e quem dá desculpa.">
+<meta name="theme-color" content="#f7a8c0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23c91f45' d='M12 21C5 16 2 12 2 8a5 5 0 0 1 10-1.500A5 5 0 0 1 22 8c0 4-3 8-10 13z'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
@@ -119,8 +124,9 @@ body.arthur #hero .txt{background:var(--wall);border-radius:12px;box-shadow:0 0 
 </div></header>
 
 <style>
-#quem,#aviso,#julgar{margin-top:20px;padding:16px;border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-#quem h2{font-size:21px}
+.fora #abas,.fora #nova-tar,.fora #novo,.fora #sorte,.fora #lista,.fora footer{display:none!important}
+#entrar,#pedidos>div,#aviso,#julgar{margin-top:20px;padding:16px;border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#entrar h2{font-size:21px}#entrar div{flex:1 1 260px}#pedidos span{flex:1 1 220px;overflow-wrap:anywhere}
 main{padding-block:4px 48px}
 #abas{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
 #abas .b[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
@@ -148,7 +154,8 @@ input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:2px so
 .no{display:flex;align-items:center}.no button{width:40px;height:44px;border:0;background:none;padding:6px;cursor:pointer}.no svg{width:26px;height:26px;display:block;fill:none;stroke:var(--act);stroke-width:2}.no .on svg{fill:var(--act)}
 </style>
 <main class="w">
-  <section id="quem" hidden><h2>Quem está com o celular?</h2><div class="acts"><button class="b go" data-eu="bruna">Sou a Bruna</button><button class="b go" data-eu="arthur">Sou o Arthur</button></div></section>
+  <section id="entrar" hidden><div><h2 id="en-h">Só para o Arthur e a Bruna</h2><p id="en-p">Entre com a sua conta Google para abrir a lista.</p></div><button class="b go" id="en-b">Entrar com Google</button></section>
+  <div id="pedidos"></div>
   <p id="aviso" role="status" hidden></p>
   <div id="julgar" role="status" hidden><strong id="j-t"></strong><button class="b go" id="j-ver">Ver e decidir</button></div>
   <div id="abas" role="group" aria-label="Abas de pedidos"></div>
@@ -176,7 +183,7 @@ footer h2{font-size:30px;margin-bottom:14px}
     <li>Cobrança: menos 5 pontos. Só dá para cobrar cada tarefa uma vez por dia.</li>
     <li>Desculpa: vale uma por cobrança. Enquanto não é julgada, os 5 pontos ficam suspensos.</li>
     <li>Quem cobrou decide. Se aceitar, a cobrança é anulada. Se recusar, os 5 pontos são perdidos.</li>
-  </ul></details><div id="eu"><span id="eu-t"></span><button class="b" id="trocar">Trocar</button></div></div></footer>
+  </ul></details><div id="eu"><span id="eu-t"></span><button class="b" id="trocar">Sair</button></div></div></footer>
 
 <style>
 dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;padding:20px 18px;background:var(--bg);color:var(--ink)}
@@ -220,7 +227,7 @@ textarea{min-height:84px;resize:vertical;display:block}
 
 <script>
 {
-const $=i=>document.getElementById(i),hot=window.claude?.hot;
+const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const NOME={arthur:'Arthur',bruna:'Bruna'},outro=p=>p==='arthur'?'bruna':'arthur';
 const FIXAS={bruna:[['cozinha','Cozinha da Bruna'],['outras','Outras']],arthur:[['construcao','Construção'],['consertos','Consertos'],['outras','Outras']]};
@@ -233,9 +240,8 @@ const FALAS={
   arthur:['Meu estômago mandou lembranças.','Sonhei com esse prato. Acordei sem ele.','Já vi o vídeo onze vezes. Estou pronto.','Prometo lavar a louça. Com testemunha.','Tem um homem com fome do outro lado desta tela.','Só passei para saber se o forno já está quente.','Eu levo os ingredientes. É só dizer sim.']}};
 const FRASE={bruna:['Nenhum pedido. O Arthur deve estar doente.','sob controle na cozinha.','a fila do fogão está andando?','melhor comprar outra panela.'],arthur:['Nada pendente. Muito suspeito.','dá para fazer antes do café.','hora de achar o martelo.','São José, valei-me!']};
 const PT=[0,20,15,10,5],PC=5,PN=2;
-const guarda=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 
-let eu=null,dono='bruna',aba='todas',db=null,itens=[],falas=[],abas=[],pronto=false,podeEscrever=true,todas=false,edit=null,fala=null,edAba=null,tt=0,ehDono=null,brunaEntrou=false,travado=false;
+let eu=null,dono='bruna',aba='todas',db=null,itens=[],falas=[],abas=[],pronto=false,todas=false,edit=null,fala=null,edAba=null,tt=0,sair=()=>{};
 const doDono=()=>itens.filter(i=>i.dono===dono);
 const listaAbas=(d=dono)=>{const f=FIXAS[d],c=abas.filter(a=>a.dono===d).sort((a,b)=>a.criado-b.criado).map(a=>[a.id,a.nome]);return [...f.slice(0,-1),...c,f.at(-1)]};
 const nomeAba=i=>(listaAbas(i.dono).find(a=>a[0]===i.aba)||['','Outras'])[1];
@@ -252,13 +258,14 @@ const sorteia=(a,x)=>{const b=a.filter(v=>v!==x);return b[Math.floor(Math.random
 const CORACAO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 2.500 11.500 2.500 8A4.800 4.800 0 0 1 12 6.500 4.800 4.800 0 0 1 21.500 8c0 3.500-2.500 7-9.500 12z"/></svg>';
 
 function toast(t,desfaz){clearTimeout(tt);const e=$('toast');e.firstElementChild.textContent=t;e.lastElementChild.hidden=!desfaz;e.lastElementChild.onclick=()=>{e.hidden=true;desfaz()};e.hidden=false;tt=setTimeout(()=>e.hidden=true,desfaz?7000:3500)}
-function erro(e){return e?.code==='invalid_argument'?'Não salvou. Quem é convidado precisa entrar como Editor para escrever aqui.':e?.code==='quota_exceeded'?'Não salvou: a lista encheu. Apague pedidos antigos.':'Não salvou. Confira a internet e tente de novo.'}
+function erro(e){return e?.code==='permission-denied'?'Não salvou: essa parte é só do outro.':e?.code==='resource-exhausted'?'Não salvou: o limite grátis do dia acabou. Amanhã volta.':'Não salvou. Confira a internet e tente de novo.'}
 async function grava(f,er,bt){
   if(!db){const m='A lista ainda não abriu. Espere um instante e tente de novo.';er?(er.textContent=m,er.hidden=false):toast(m);return false}
+  if(!navigator.onLine){const m='Sem internet agora. Tente de novo quando voltar.';er?(er.textContent=m,er.hidden=false):toast(m);return false}
   if(bt)bt.disabled=true;
   try{await f();return true}catch(e){const m=erro(e);er?(er.textContent=m,er.hidden=false):toast(m);return false}finally{if(bt)bt.disabled=false}
 }
-function sabeQuem(){if(eu)return true;$('quem').hidden=false;$('quem').scrollIntoView({block:'center'});toast('Primeiro, diga quem é você.');return false}
+function sabeQuem(){return !!eu}
 
 // Cada desculpa responde a uma cobrança; quem cobrou aceita (anula) ou recusa (vale).
 const art=(p,a,b)=>p==='arthur'?a+'o Arthur':b+'a Bruna';
@@ -297,11 +304,11 @@ function desenha(){
   document.body.className=dono;
   for(const p of['bruna','arthur']){const n=itens.filter(i=>i.dono===p&&!i.feito).length,t=$('t-'+p);t.setAttribute('aria-selected',p===dono);t.lastElementChild.textContent=n;t.setAttribute('aria-label',`${NOME[p]}, ${n} em aberto`);$('s-'+p).toggleAttribute('hidden',p!==dono)}
   $('h').textContent=dono==='arthur'?'Pendências do Arthur':'Pendências da Bruna';
-  const minha=eu===dono;$('quem').hidden=!!eu;$('eu').hidden=!eu;$('trocar').hidden=travado;$('novo').hidden=$('nova-tar').hidden=minha;$('so').hidden=!minha;$('so').textContent=dono==='arthur'?'Só a Bruna cria, edita e confirma as suas tarefas.':'Só o Arthur cria, edita e confirma as suas tarefas.';$('eu-t').textContent=eu?(travado?`Você entrou com a conta ${art(eu,'d','d')}`:`Neste aparelho: ${NOME[eu]}`):'';
+  const minha=eu===dono;document.body.classList.toggle('fora',!eu);$('eu').hidden=!eu;$('novo').hidden=$('nova-tar').hidden=minha;$('so').hidden=!minha;$('so').textContent=dono==='arthur'?'Só a Bruna cria, edita e confirma as suas tarefas.':'Só o Arthur cria, edita e confirma as suas tarefas.';$('eu-t').textContent=eu?`Você entrou como ${NOME[eu]}.`:'';
   const la=listaAbas();if(aba!=='todas'&&!la.some(a=>a[0]===aba))aba='todas';
   $('nova-tar').textContent=aba==='todas'?'Adicionar tarefa':`Adicionar tarefa em ${la.find(a=>a[0]===aba)[1]}`;
   const abertas=doDono().filter(i=>!i.feito),q=$('busca').value.trim().toLowerCase();
-  if(pronto){const n=abertas.length,f=FRASE[dono];$('frase').textContent=n?`${n} em aberto: ${f[n<3?1:n<6?2:3]}`:f[0]}
+  if(eu&&pronto){const n=abertas.length,f=FRASE[dono];$('frase').textContent=n?`${n} em aberto: ${f[n<3?1:n<6?2:3]}`:f[0]}
   $('abas').innerHTML=[['todas','Todas'],...la].map(([k,n])=>{const c=abertas.filter(i=>k==='todas'||abaDe(i)===k).length;return `<button class="b" data-aba="${esc(k)}" aria-pressed="${k===aba}">${esc(n)}${c?` (${c})`:''}</button>`}).join('')+(abas.some(a=>a.id===aba)?'<button class="b" id="ed-aba">Editar esta aba</button>':'')+'<button class="b" id="nova-aba">Criar aba</button>';
   $('busca').hidden=abertas.length<8&&!q;
   const ver=abertas.filter(i=>(aba==='todas'||abaDe(i)===aba)&&(!q||(i.titulo+' '+(i.obs||'')).toLowerCase().includes(q))).sort((a,b)=>urgDe(b)-urgDe(a)||a.criado-b.criado);
@@ -334,8 +341,7 @@ function apaga(i){const {id,...c}=i;grava(()=>db.doc('itens/'+id).delete()).then
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b)vai(b.dataset.t)};
 document.querySelector('nav').onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){vai(outro(dono));$('t-'+dono).focus()}};
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(NOME[h]&&h!==dono)vai(h,false)});
-$('quem').onclick=e=>{const b=e.target.closest('[data-eu]');if(!b)return;eu=b.dataset.eu;guarda('pend-eu',eu);desenha();toast(eu==='bruna'?'Oi, Bruna! Pode começar a cobrar.':'Oi, Arthur! Cadê o martelo?')};
-$('trocar').onclick=()=>{eu=null;desenha();$('quem').scrollIntoView({block:'center'})};
+$('trocar').onclick=()=>sair();
 $('novo').onclick=$('nova-tar').onclick=()=>{if(sabeQuem()&&eu!==dono)abreForm()};
 $('sorte').onclick=()=>{const c=[...document.querySelectorAll('#lista .n')],s=c.flatMap(x=>Array(urgDe(itens.find(i=>i.id===x.dataset.id)||{})).fill(x)),x=s[Math.floor(Math.random()*s.length)];if(!x)return;c.forEach(y=>y.classList.remove('sorteado'));void x.offsetWidth;x.classList.add('sorteado');x.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>x.classList.remove('sorteado'),5000)};
 $('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.aba){aba=b.dataset.aba;todas=false;desenha();return}
@@ -368,30 +374,44 @@ $('a-del').onclick=async()=>{const id=edAba.id;if(await grava(()=>db.doc('abas/'
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
 const avisa=t=>{$('aviso').textContent=t||'';$('aviso').hidden=!t};
-// Com a conta da Bruna dentro, cada conta fica presa ao próprio nome e o Trocar some.
-function trava(){const q=ehDono===false?'bruna':ehDono&&brunaEntrou?'arthur':null;if(!q)return;travado=true;eu=q;desenha()}
+// Firebase: estes dados identificam o projeto e podem ser públicos. Quem protege a lista são as regras do banco.
+const V='https://www.gstatic.com/firebasejs/12.19.0/firebase-',CONFIG={apiKey:'AIzaSyAynp4SHOneekj9RlrlmsNN2xo6hpyCa9Q',authDomain:'pendencias-do-casal.firebaseapp.com',projectId:'pendencias-do-casal',storageBucket:'pendencias-do-casal.firebasestorage.app',messagingSenderId:'471771847523',appId:'1:471771847523:web:b0d5c54f5fa23a1800d156'};
+function porta(h,p,b){$('en-h').textContent=h;$('en-p').textContent=p;$('en-b').textContent=b||'';$('en-b').hidden=!b;$('entrar').hidden=false}
 async function liga(){
-  const semLista=()=>{$('frase').textContent='A lista não abriu.';avisa('Entre na sua conta Claude e abra este link de novo para ver e escrever pedidos.')};
-  if(!window.claude?.use){semLista();return}
-  let relogio=setTimeout(()=>avisa('A lista está demorando para responder. Confira a internet; ela aparece assim que conectar.'),10000);
-  const parar=()=>{clearTimeout(relogio);relogio=0};
-  db=await window.claude.use('db').catch(()=>null);
-  if(!db){parar();semLista();return}
-  let ro=false;
-  const ouve=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));if(c==='itens'&&(s.docs.length||!s.metadata.fromCache)){pronto=true;if(!s.metadata.fromCache){parar();if(!ro)avisa('')}}desenha()},()=>{parar();avisa('A conexão com a lista caiu. Feche e abra a página de novo.')});
-  ouve('itens',v=>itens=v.filter(i=>NOME[i.dono]&&i.titulo));ouve('falas',v=>falas=v);ouve('abas',v=>abas=v.filter(a=>NOME[a.dono]&&a.nome));
-  const u=await window.claude.use('user').catch(()=>null);
-  if(u?.isOwner)ehDono=await u.isOwner().catch(()=>null);
-  const le=u?.can&&await u.can('data.write').catch(()=>null)===false;let anotou=le;
-  db.collection('contas').onSnapshot(s=>{brunaEntrou=s.docs.some(d=>d.id==='bruna');if(ehDono===false&&!brunaEntrou&&!anotou&&!s.metadata.fromCache){anotou=true;db.doc('contas/bruna').set({entrou:Date.now()}).catch(()=>{})}trava()},()=>{});
-  trava();
-  if(le){ro=true;avisa('Você só consegue ver a lista. Peça para o Arthur mudar o seu convite para Editor.')}
+  let A,F;
+  try{const [a,b,c]=await Promise.all(['app','auth','firestore'].map(m=>import(V+m+'.js')));A=b;F=c;liga.app=a.initializeApp(CONFIG)}
+  catch{$('frase').textContent='A lista não abriu.';avisa('Confira a internet e abra a página de novo.');return}
+  const auth=A.getAuth(liga.app),fs=F.getFirestore(liga.app);auth.languageCode='pt-BR';
+  const ref=p=>F.doc(fs,p),le=p=>F.getDoc(ref(p));
+  const banco={doc:p=>({set:d=>F.setDoc(ref(p),d),update:d=>F.updateDoc(ref(p),d),delete:()=>F.deleteDoc(ref(p))}),
+    collection:c=>({add:d=>F.addDoc(F.collection(fs,c),d),onSnapshot:(f,e)=>F.onSnapshot(F.collection(fs,c),{includeMetadataChanges:true},f,e)})};
+  sair=async()=>{await A.signOut(auth);location.reload()};
+  // O banco só deixa ler papel/arthur quem é o Arthur, e acesso/casal quem é do casal.
+  const papel=async()=>{for(const [p,q] of[['papel/arthur','arthur'],['acesso/casal','bruna']])try{await le(p);return q}catch(e){if(e.code!=='permission-denied')throw e}return null};
+  async function abre(q){
+    eu=q;db=banco;dono=NOME[location.hash.slice(1)]?location.hash.slice(1):q;$('entrar').hidden=true;desenha();
+    let relogio=setTimeout(()=>avisa('A lista está demorando. Confira a internet; ela aparece assim que conectar.'),10000);
+    const caiu=()=>{clearTimeout(relogio);avisa('A conexão com a lista caiu. Abra a página de novo.')};
+    const ouve=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));if(c==='itens'&&(s.docs.length||!s.metadata.fromCache)){pronto=true;if(!s.metadata.fromCache){clearTimeout(relogio);avisa('')}}desenha()},caiu);
+    ouve('itens',v=>itens=v.filter(i=>NOME[i.dono]&&i.titulo));ouve('falas',v=>falas=v);ouve('abas',v=>abas=v.filter(a=>NOME[a.dono]&&a.nome));
+    if(q==='arthur')db.collection('pedidos').onSnapshot(s=>{$('pedidos').innerHTML=s.docs.map(d=>`<div><span><strong>${esc(d.data().nome||'Alguém')}</strong> quer entrar como Bruna.<br>${esc(d.data().email)}</span><button class="b go" data-lib="${esc(d.id)}">É a Bruna, liberar</button><button class="b" data-nao="${esc(d.id)}">Não é ela</button></div>`).join('');
+      $('pedidos').onclick=e=>{const b=e.target.closest('button'),d=b&&s.docs.find(d=>d.id===(b.dataset.lib||b.dataset.nao));if(!d)return;
+        grava(async()=>{if(b.dataset.lib)await db.doc('acesso/casal').set({bruna:d.data().email});await db.doc('pedidos/'+d.id).delete()},null,b).then(ok=>ok&&b.dataset.lib&&toast('Pronto, a Bruna entrou.'))}},()=>{});
+  }
+  $('en-b').onclick=async()=>{const p=new A.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+    try{await A.signInWithPopup(auth,p)}catch(e){if(/popup-closed|cancelled/.test(e.code))return;avisa(e.code==='auth/popup-blocked'?'O navegador bloqueou a janela do Google. Libere e toque de novo.':'O Google não deixou entrar por aqui. Abra o link no Chrome ou no Safari.')}};
+  let vez=0;
+  A.onAuthStateChanged(auth,async u=>{const n=++vez;avisa('');
+    if(!u){$('frase').textContent='A lista está trancada.';porta('Só para o Arthur e a Bruna','Entre com a sua conta Google para abrir a lista.','Entrar com Google');return}
+    try{
+      let q=await papel();if(n!==vez)return;if(q)return abre(q);
+      await F.setDoc(ref('pedidos/'+u.uid),{email:u.email,nome:(u.displayName||'').slice(0,80),em:Date.now()});
+      $('frase').textContent='Falta o Arthur abrir a porta.';porta('Pedido enviado','Assim que o Arthur liberar, a lista abre sozinha aqui. Você entrou com '+u.email+'.','Usar outra conta');
+      while(!q&&n===vez){await new Promise(r=>setTimeout(r,document.hidden?20000:6000));q=await papel().catch(()=>null)}
+      if(n===vez)abre(q);
+    }catch{avisa('Não consegui abrir a lista. Confira a internet e abra a página de novo.')}});
 }
-function start(d={}){
-  d=d||{};const h=location.hash.slice(1),s=guarda('pend-eu');eu=NOME[d.eu]?d.eu:NOME[s]?s:null;dono=NOME[d.dono]?d.dono:NOME[h]?h:eu||'bruna';aba=d.aba||'todas';
-  desenha();if(d.form)abreForm(null,d.form),edit=d.edit||null,$('p-del').hidden=!edit;liga()}
-hot?.snapshot?.(()=>({eu,dono,aba,edit,form:$('dp').open?valores():null}));
-hot?.ready?hot.ready(start):start(hot?.data);
+desenha();liga();
 }
 </script>
 </body>
