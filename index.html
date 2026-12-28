@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Pendências do casal</title>
+<meta name="claude:search" content="Lista de pendências compartilhada de um casal, com uma aba para cada um. Um pede receitas com link e o outro pede consertos e construções, cada pedido com ordem de urgência, prazo, cobranças e desculpas bem-humoradas. Visual ilustrado: cozinha rosa de um lado, oficina de madeira do outro. Também serve como quadro de tarefas, to-do list a dois.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--wall:light-dark(#f7a8c0,#6b2442);--edge:light-dark(#c4486d,#a83a5f);--bg:light-dark(#ffe6ed,#260d18);--card:light-dark(#fff,#411a2b);--ink:light-dark(#4a1026,#ffeaf0);--line:light-dark(#e6b3c3,#74405a);--act:light-dark(#c91f45,#ff9db6);--on:light-dark(#fff,#3a0a1c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body.arthur{--wall:light-dark(#e0a44c,#6a4415);--edge:light-dark(#7d4517,#94591f);--bg:light-dark(#fcebcd,#20140a);--card:light-dark(#fff,#38250f);--ink:light-dark(#3a1d0c,#fdefd9);--line:light-dark(#dcbf8e,#6d4e29);--act:light-dark(#1d4b86,#9cc6f7);--on:light-dark(#fff,#0b2344)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Grandstander,"Trebuchet MS",sans-serif;font-weight:800;line-height:1.1;margin:0}
+p{margin:0}[hidden]{display:none!important}
+.w{max-width:1140px;margin:auto;padding-inline:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+.b{min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--line);background:none;font-weight:700;cursor:pointer}
+.b.go{background:var(--act);border-color:var(--act);color:var(--on)}
+.b:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:1fr 1fr}
+nav button{border:0;min-height:56px;padding:8px 12px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;font:800 20px/1 Grandstander,"Trebuchet MS",sans-serif}
+#t-bruna{background:light-dark(#f7a8c0,#6b2442);color:light-dark(#4a1026,#ffeaf0)}
+#t-arthur{background:light-dark(#e0a44c,#6a4415);color:light-dark(#3a1d0c,#fdefd9)}
+nav button[aria-selected=false]{filter:brightness(.82)}
+nav b{min-width:28px;padding:6px 8px 4px;border-radius:14px;background:light-dark(#fff,#1b0a12);font-size:15px}
+nav button:focus-visible{outline-offset:-5px;outline-color:currentColor}
+</style>
+<nav role="tablist" aria-label="De quem são as pendências">
+  <button id="t-bruna" role="tab" data-t="bruna">Bruna <b>0</b></button>
+  <button id="t-arthur" role="tab" data-t="arthur">Arthur <b>0</b></button>
+</nav>
+
+<style>
+#hero{background:var(--wall);border-bottom:16px solid var(--edge)}
+body.arthur #hero{background-image:radial-gradient(circle,light-dark(#a86f22,#3f2608) 2px,transparent 2.6px);background-size:24px 24px}
+#hero .w{display:grid;gap:8px;padding-top:24px}
+#hero h1{font-size:clamp(33px,6vw,52px);line-height:1.05}
+#hero p{margin:8px 0 16px;font-size:17px;font-weight:700}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+#hero .txt{position:relative}
+body.arthur #hero .txt{background:var(--wall);border-radius:12px;box-shadow:0 0 0 10px var(--wall);clip-path:inset(-10px -10px 0)}
+#hero .b:not(.go){background:var(--card);border-color:var(--card)}
+#hero svg{display:block;width:100%;max-height:270px;margin-top:8px}
+@media(min-width:680px){#hero .w{grid-template-columns:5fr 6fr;align-items:end}#hero .txt{padding-bottom:32px}}
+.steam{animation:st 3.5s ease-in-out infinite alternate}@keyframes st{to{transform:translateY(-7px)}}
+</style>
+<header id="hero"><div class="w">
+  <div class="txt">
+    <h1 id="h">Pendências da Bruna</h1>
+    <p id="frase">Abrindo a lista…</p>
+    <div class="acts"><button class="b go" id="novo">Novo pedido</button><button class="b" id="sorte">Sortear a próxima</button></div>
+  </div>
+
+  <svg id="s-bruna" viewBox="0 0 480 250" role="img" aria-label="Cozinha com panela no fogo, celular com receita, filtro de barro e um lírio amarelo na prateleira">
+    <g fill="#fff" opacity=".28"><path d="M0 150h480v3H0zM0 200h480v3H0zM60 150h3v50h-3zM180 150h3v50h-3zM300 150h3v50h-3zM420 150h3v50h-3zM120 203h3v47h-3zM240 203h3v47h-3zM360 203h3v47h-3z"/></g>
+    <!-- prateleira -->
+    <path d="M22 98h250v10H22z" fill="#8f2f50"/><path d="M22 108h250v5H22z" fill="#5e1a33"/>
+    <path d="M52 113l0 16 14-16zM228 113l0 16 14-16z" fill="#5e1a33"/>
+    <rect x="42" y="56" width="38" height="42" rx="6" fill="#fff6e6"/><rect x="42" y="70" width="38" height="28" rx="5" fill="#d9a066"/><rect x="66" y="56" width="14" height="42" rx="6" fill="#000" opacity=".09"/><rect x="39" y="49" width="44" height="10" rx="4" fill="#c91f45"/>
+    <rect x="92" y="66" width="32" height="32" rx="6" fill="#fff6e6"/><rect x="92" y="78" width="32" height="20" rx="5" fill="#5b2c16"/><rect x="112" y="66" width="12" height="32" rx="6" fill="#000" opacity=".12"/><rect x="89" y="59" width="38" height="10" rx="4" fill="#c91f45"/>
+    <!-- lirio -->
+    <path d="M190 72C188 50 192 38 200 26" fill="none" stroke="#3f7a3a" stroke-width="4" stroke-linecap="round"/><path d="M190 62c-12-4-20-14-22-26 12 4 20 12 22 26z" fill="#4f9147"/>
+    <path d="M200 30c-16 0-26-8-30-20 14-2 24 4 30 20zM200 30c-8-12-7-22 2-30 9 8 9 20-2 30zM200 30c4-15 14-21 30-19-3 13-14 20-30 19z" fill="#ffd12e"/><path d="M200 30c-3-9-2-16 2-22 3 8 3 15-2 22z" fill="#f0a50c"/>
+    <path d="M176 68h30l-4 30h-22z" fill="#fff"/><path d="M196 68h10l-4 30h-8z" fill="#e3c6d0"/>
+    <!-- conchas -->
+    <path d="M300 24h150" stroke="#5e1a33" stroke-width="5" stroke-linecap="round"/>
+    <path d="M326 26v62" stroke="#e9dfe2" stroke-width="5"/><path d="M311 86h30c0 20-30 20-30 0z" fill="#e9dfe2"/><path d="M328 86h13c0 12-8 15-13 15z" fill="#b9a5ac"/>
+    <path d="M366 26v50" stroke="#a8683a" stroke-width="6"/><rect x="354" y="70" width="24" height="42" rx="11" fill="#a8683a"/><path d="M367 70h0a11 11 0 0 1 11 11v20a11 11 0 0 1-11 11z" fill="#824a24"/>
+    <!-- panela -->
+    <g class="steam" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".85"><path d="M84 160c-9-9 8-15 0-25M112 156c-9-9 8-15 0-25M140 160c-9-9 8-15 0-25"/></g>
+    <path d="M34 236h156v14H34z" fill="#3b0d1e"/>
+    <path d="M36 196h-14v14h20M188 196h14v14h-20" fill="none" stroke="#7d0f2a" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M42 184h140v32a20 20 0 0 1-20 20H62a20 20 0 0 1-20-20z" fill="#d92648"/><path d="M146 184h36v32a20 20 0 0 1-20 20h-28c10-10 12-30 12-52z" fill="#a31535"/><path d="M54 192h8v26h-8z" fill="#ff8ba0"/>
+    <path d="M38 184c6-16 36-22 74-22s68 6 74 22z" fill="#ef4867"/><circle cx="112" cy="160" r="8" fill="#3b0d1e"/>
+    <!-- celular -->
+    <path d="M226 236l54 0-8-14h-40z" fill="#8f2f50"/><rect x="224" y="146" width="56" height="98" rx="9" fill="#2a0a17"/><rect x="229" y="152" width="46" height="86" rx="4" fill="#fff"/><rect x="229" y="152" width="46" height="54" fill="#ffd12e"/><path d="M245 168l18 11-18 11z" fill="#c91f45"/><path d="M234 214h34v4h-34zM234 223h24v4h-24z" fill="#d5a3b3"/>
+    <!-- filtro de barro -->
+    <path d="M334 250c-3-20-3-36 0-54h92c3 18 3 34 0 54z" fill="#c9673c"/><path d="M400 196h26c3 18 3 34 0 54h-28c5-18 5-36 2-54z" fill="#9c4522"/>
+    <path d="M330 196c-5-26-3-44 6-60h88c9 16 11 34 6 60z" fill="#d97848"/><path d="M402 136h22c9 16 11 34 6 60h-27c5-22 5-42-1-60z" fill="#ad5028"/>
+    <path d="M328 190h104v9H328z" fill="#8a3a1a"/><path d="M332 136c6-13 24-18 48-18s42 5 48 18z" fill="#c9673c"/><rect x="371" y="108" width="18" height="12" rx="5" fill="#8a3a1a"/>
+    <path d="M343 148c-4 12-4 26-2 36" stroke="#f0a57e" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M374 220h12v10h-12z" fill="#fff"/><path d="M368 216h24v6h-24z" fill="#ddd"/>
+    <path d="M442 214h26l-4 36h-18z" fill="#fff" opacity=".75"/><path d="M444 228h22l-2 22h-18z" fill="#a8dcf0"/>
+  </svg>
+
+  <svg id="s-arthur" viewBox="0 0 480 250" role="img" aria-label="Oficina com ferramentas penduradas, espelho rachado e um presépio pela metade" hidden>
+    <!-- serrote -->
+    <path d="M30 34l128 22-6 34L26 52z" fill="#7d4517" opacity=".35" transform="translate(6 7)"/>
+    <path d="M70 40l100 20-4 26-98-18z" fill="#dfe5ea"/><path d="M68 68l98 18 1-7-97-19z" fill="#9fabb5"/><path d="M68 68l6 7 5-5 6 7 5-5 6 7 5-5 6 7 5-5 6 7 5-5 6 7 5-5 6 7 5-5 6 7 5-5 5 3z" fill="#9fabb5"/>
+    <path d="M26 30c20-6 40 0 50 8l-3 36c-16 2-38-2-47-14-6-8-6-24 0-30z" fill="#a8432a"/><rect x="38" y="42" width="22" height="16" rx="8" fill="#e0a44c"/>
+    <!-- martelo -->
+    <path d="M216 44h13v78h-13z" fill="#7d4517" opacity=".35" transform="translate(6 7)"/><path d="M215 40h13v82a6 6 0 0 1-13 0z" fill="#a8432a"/><path d="M223 40h5v82a6 6 0 0 1-5 5z" fill="#74280f"/><path d="M196 24h38c10 0 16 5 20 14-10-4-14 2-20 4h-38z" fill="#58656f"/><path d="M196 24h38c6 0 10 2 14 5h-52z" fill="#8f9ca6"/>
+    <!-- chapéu -->
+    <ellipse cx="352" cy="66" rx="66" ry="13" fill="#7d4517" opacity=".35" transform="translate(5 9)"/>
+    <path d="M286 58c18 12 40 14 66 14s48-2 66-14c-4 18-30 26-66 26s-62-8-66-26z" fill="#5c3418"/><path d="M318 66c0-22 6-44 18-44 8 0 10 5 16 5s8-5 16-5c12 0 18 22 18 44-20 8-48 8-68 0z" fill="#784722"/><path d="M366 22c12 0 20 22 20 44-7 3-14 4-22 5 6-16 6-34 2-49z" fill="#5c3418"/><path d="M318 58c20 8 48 8 68 0v9c-20 8-48 8-68 0z" fill="#1d4b86"/>
+    <!-- espelho -->
+    <g transform="rotate(-7 66 180)"><rect x="24" y="112" width="84" height="142" rx="42" fill="#74280f"/><rect x="33" y="121" width="66" height="124" rx="33" fill="#bfe0ec"/><path d="M36 206l60-62a33 33 0 0 0-14-19l-49 52z" fill="#e6f6fb"/><path d="M99 160l-24 14 6 14-22 10 4 16-30 8M75 174l-18-14-8-28M81 188l18 12" fill="none" stroke="#31596b" stroke-width="2.5" stroke-linejoin="round"/></g>
+    <!-- presepio -->
+    <path d="M176 240h210v10H176z" fill="#5c3418"/>
+    <path d="M206 168h12v74h-12zM346 168h12v74h-12z" fill="#a8683a"/><path d="M213 168h5v74h-5zM353 168h5v74h-5z" fill="#74411c"/>
+    <path d="M218 184h52v56h-52z" fill="#6b3a17"/><path d="M218 184h52v4h-52zM218 202h52v3h-52zM218 220h52v3h-52z" fill="#4c270d"/>
+    <path d="M188 176l94-62 9 11-93 63z" fill="#c98a45"/><path d="M194 183l94-61 3 3-93 63z" fill="#8f5620"/><path d="M282 114l30 20-8 11-31-20z" fill="#c98a45"/>
+    <path d="M312 134l64 42" stroke="#7d4517" stroke-width="3" stroke-dasharray="7 7" fill="none"/>
+    <path d="M282 78l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z" fill="#ffe27a"/><path d="M282 78v37l15 9-4-17 13-11-17-2z" fill="#f3b728"/>
+    <path d="M288 222h42l-7 18h-28z" fill="#a8683a"/><path d="M286 222c4-10 14-7 22-10 8 3 20 0 24 10z" fill="#ffd257"/>
+    <!-- tábuas e pregos -->
+    <path d="M392 226h84v12h-84z" fill="#c98a45"/><path d="M400 238h80v12h-80z" fill="#a8683a"/><path d="M410 212h66v14h-66z" fill="#dba35c"/><path d="M392 235h84v3h-84zM410 223h66v3h-66z" fill="#7d4517"/>
+    <path d="M424 188h34v24h-34z" fill="#1d4b86"/><path d="M446 188h12v24h-12z" fill="#133560"/><path d="M430 188v-12M438 188v-16M447 188v-10" stroke="#58656f" stroke-width="3"/><path d="M426 176h8M434 172h8M443 178h8" stroke="#58656f" stroke-width="4"/>
+  </svg>
+</div></header>
+
+<style>
+#quem,#aviso{margin-top:20px;padding:16px;border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#quem h2{font-size:21px}
+main{padding-block:4px 48px}
+#abas{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
+#abas .b[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+#abas .b{padding-inline:14px}#nova-aba,#ed-aba{border-style:dashed}
+#busca{width:100%;margin-bottom:16px}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
+#lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:26px 18px;padding-top:12px;align-items:start}
+.n{position:relative;background:var(--card);border-radius:4px 4px 12px 12px;padding:26px 16px 14px;box-shadow:0 3px 0 var(--line);display:grid;gap:10px}
+.n::before{content:"";position:absolute;top:-11px;left:50%;width:26px;height:26px;margin-left:-13px;border-radius:50%;background:var(--u);box-shadow:inset -4px -4px 0 #0003,inset 4px 4px 0 #fff6}
+.u1{--u:#5aa5cc}.u2{--u:#f0bd1f}.u3{--u:#f0802a}.u4{--u:#dc2340}
+.n h3{font-size:22px;overflow-wrap:anywhere}
+.g{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-weight:700}
+.g i{display:inline-flex;gap:3px;align-items:flex-end}.g i s{width:7px;height:16px;border-radius:2px;background:var(--line)}.g i s.on{background:var(--u)}
+.q{font-size:15px;overflow-wrap:anywhere}.obs{white-space:pre-wrap;overflow-wrap:anywhere}
+.lk{display:flex;align-items:center;min-height:44px;color:var(--act);font-weight:700;text-underline-offset:3px}
+.fl{margin:0;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:15px;overflow-wrap:anywhere}.fl b{display:block;font-size:14px}
+.pe{display:flex;flex-wrap:wrap;gap:8px}.pe .b{padding-inline:12px}.pe .go{flex:1 1 auto}
+.sorteado{animation:sj .5s 3;outline:4px solid var(--act);outline-offset:4px}@keyframes sj{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.vz{grid-column:1/-1;padding:28px 20px;border:3px dashed var(--line);border-radius:14px;text-align:center}.vz h3{font-size:24px;margin-bottom:6px}
+#feitas{margin-top:44px}#feitas h2{font-size:28px;margin-bottom:8px}
+.d{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:space-between;padding:12px 0;border-top:2px solid var(--line)}
+.d>div:first-child{flex:1 1 220px;overflow-wrap:anywhere}.d strong{font-size:17px}
+.no{display:flex;align-items:center}.no button{width:40px;height:44px;border:0;background:none;padding:6px;cursor:pointer}.no svg{width:26px;height:26px;display:block;fill:none;stroke:var(--act);stroke-width:2}.no .on svg{fill:var(--act)}
+</style>
+<main class="w">
+  <section id="quem" hidden><h2>Quem está com o celular?</h2><div class="acts"><button class="b go" data-eu="bruna">Sou a Bruna</button><button class="b go" data-eu="arthur">Sou o Arthur</button></div></section>
+  <p id="aviso" role="status" hidden></p>
+  <div id="abas" role="group" aria-label="Abas de pedidos"></div>
+  <input id="busca" type="search" placeholder="Procurar um pedido" aria-label="Procurar um pedido" hidden>
+  <div id="lista"></div>
+  <section id="feitas" hidden><h2>Já feitas</h2><div id="lf"></div><button class="b" id="mais" hidden>Ver todas</button></section>
+</main>
+
+<style>
+footer{background:var(--edge);color:#fff;padding-block:32px 40px}
+footer h2{font-size:30px;margin-bottom:14px}
+#placar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+#placar h3{font-size:20px;margin-bottom:6px}#placar p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:2px solid #ffffff55;padding:6px 0}#placar .f{font-size:26px}
+#eu{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}footer .b{border-color:#fff;color:#fff}footer :focus-visible{outline-color:#fff}
+</style>
+<footer><div class="w"><h2>Placar do casal</h2><div id="placar"></div><div id="eu"><span id="eu-t"></span><button class="b" id="trocar">Trocar</button></div></div></footer>
+
+<style>
+dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;padding:20px 18px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#1b0a12b0}
+dialog h2{font-size:26px;margin-bottom:14px}dialog form{display:grid;gap:14px}
+dialog label,legend{font-weight:700;display:block;margin-bottom:4px;padding:0}fieldset{border:0;margin:0;padding:0}
+textarea{min-height:84px;resize:vertical;display:block}
+.ur{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ur label{margin:0;position:relative;display:flex;align-items:center;gap:10px;min-height:50px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;line-height:1.2}
+.ur input{position:absolute;opacity:0;inset:0;min-height:0}.ur label::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:var(--u)}
+.ur label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.ur label:has(:focus-visible){outline:3px solid var(--act);outline-offset:2px}
+.er{font-weight:700;color:light-dark(#b0132f,#ffb3c0)}
+.ps{display:flex;flex-wrap:wrap;gap:10px}.ps .go{flex:1}
+#toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);display:flex;align-items:center;gap:12px;padding:10px 18px;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700}
+#toast button{min-height:44px;border:0;background:none;text-decoration:underline;font-weight:700;cursor:pointer}
+</style>
+<dialog id="dp" aria-labelledby="dp-h"><form id="fp">
+  <h2 id="dp-h">Novo pedido</h2>
+  <div><label for="p-tit">Qual é o pedido?</label><input id="p-tit" maxlength="120" required autocomplete="off"></div>
+  <div><label for="p-link">Link do vídeo ou da receita (opcional)</label><input id="p-link" inputmode="url" autocomplete="off" placeholder="Cole aqui o link do Reel"></div>
+  <div><label for="p-aba">Aba</label><select id="p-aba"></select></div>
+  <fieldset><legend>Urgência</legend><div class="ur" id="p-urg"></div></fieldset>
+  <div><label for="p-prazo">Para quando (opcional)</label><input id="p-prazo" type="date"></div>
+  <div><label for="p-obs">Recado (opcional)</label><textarea id="p-obs" maxlength="600"></textarea></div>
+  <p class="er" id="p-er" role="alert" hidden></p>
+  <div class="ps"><button class="b go" id="p-ok">Salvar</button><button class="b" type="button" data-x>Cancelar</button><button class="b" type="button" id="p-del">Apagar</button></div>
+</form></dialog>
+<dialog id="df" aria-labelledby="df-h"><form id="ff">
+  <h2 id="df-h">Dar uma desculpa</h2>
+  <div><label for="f-t" id="f-l">Use a sorteada ou escreva a sua</label><textarea id="f-t" maxlength="240" required></textarea></div>
+  <p class="er" id="f-er" role="alert" hidden></p>
+  <div class="ps"><button class="b go" id="f-ok">Enviar</button><button class="b" type="button" id="f-outra">Sortear outra</button><button class="b" type="button" data-x>Cancelar</button></div>
+</form></dialog>
+<dialog id="da" aria-labelledby="da-h"><form id="fa">
+  <h2 id="da-h">Nova aba</h2>
+  <div><label for="a-n">Nome da aba</label><input id="a-n" maxlength="30" required autocomplete="off" placeholder="Passeios, compras, cartório…"></div>
+  <p class="er" id="a-er" role="alert" hidden></p>
+  <div class="ps"><button class="b go" id="a-ok">Salvar</button><button class="b" type="button" data-x>Cancelar</button><button class="b" type="button" id="a-del">Apagar aba</button></div>
+</form></dialog>
+<div id="toast" role="status" hidden><span></span><button type="button">Desfazer</button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),hot=window.claude?.hot;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const NOME={arthur:'Arthur',bruna:'Bruna'},outro=p=>p==='arthur'?'bruna':'arthur';
+const FIXAS={bruna:[['cozinha','Cozinha da Bruna'],['outras','Outras']],arthur:[['construcao','Construção'],['consertos','Consertos'],['outras','Outras']]};
+const URG={casa:['','Quando der','Esta semana','Urgente','Pra ontem'],cozinha:['','Só vontade','Esta semana','Fome séria','Caso de vida ou fome']};
+const EXEMPLO={bruna:'Bolo de cenoura daquele vídeo',arthur:'Consertar o espelho'};
+const FALAS={
+ desculpa:{arthur:['Faltou um parafuso que só vende em outra cidade.','A vaca resolveu parir bem na hora.','Estou esperando a lua certa para cortar a madeira.','Já está 90% pronto. Os outros 90% são detalhe.','Emprestei a furadeira e ela nunca mais foi vista.','Tenho prova amanhã. De quê, ainda vou descobrir.','Choveu.','Não choveu.','São José também não fez tudo num dia só.','Medi três vezes, cortei uma e errei as quatro.'],
+  bruna:['Acabou o leite condensado. Fui eu.','O vídeo tem 30 segundos. A receita tem 3 horas.','A receita diz "a gosto" e eu ainda não descobri o gosto.','O forno está de mal comigo.','Comi os ingredientes durante o preparo.','Só faço depois que o espelho for consertado.','Ficou pronto, mas não sobrou para a foto. Nem para você.','A massa pediu para descansar e eu descansei junto.','Faltou alguém para lavar a louça. Aceito voluntários.','Santa Marta também reclamou, então posso.']},
+ cobranca:{bruna:['Passando só para dizer que eu não esqueci.','São José já teria terminado isso numa tarde.','Estou só olhando. Com carinho. Mas olhando.','O prazo venceu e a minha paciência está na validade.','Quer que eu chame um profissional? Foi o que pensei.','Sem conserto, sem sobremesa.','Era hoje. E ontem também era.'],
+  arthur:['Meu estômago mandou lembranças.','Sonhei com esse prato. Acordei sem ele.','Já vi o vídeo onze vezes. Estou pronto.','Prometo lavar a louça. Com testemunha.','Tem um homem com fome do outro lado desta tela.','Só passei para saber se o forno já está quente.','Eu levo os ingredientes. É só dizer sim.']}};
+const FRASE={bruna:['Nenhum pedido. O Arthur deve estar doente.','sob controle na cozinha.','a fila do fogão está andando?','melhor comprar outra panela.'],arthur:['Nada pendente. Muito suspeito.','dá para fazer antes do café.','hora de achar o martelo.','São José, valei-me!']};
+const guarda=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+
+let eu=null,dono='bruna',aba='todas',db=null,itens=[],falas=[],abas=[],pronto=false,podeEscrever=true,todas=false,edit=null,fala=null,edAba=null,tt=0;
+const doDono=()=>itens.filter(i=>i.dono===dono);
+const listaAbas=(d=dono)=>{const f=FIXAS[d],c=abas.filter(a=>a.dono===d).sort((a,b)=>a.criado-b.criado).map(a=>[a.id,a.nome]);return [...f.slice(0,-1),...c,f.at(-1)]};
+const nomeAba=i=>(listaAbas(i.dono).find(a=>a[0]===i.aba)||['','Outras'])[1];
+const abaDe=i=>listaAbas(i.dono).some(a=>a[0]===i.aba)?i.aba:'outras';
+const urgDe=i=>Math.min(4,Math.max(1,+i.urg||1));
+const rotulo=(a,u)=>URG[a==='cozinha'?'cozinha':'casa'][u];
+const dia=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const dias=t=>Math.max(0,Math.round((dia(Date.now())-dia(t))/864e5));
+const idade=t=>{const n=dias(t);return n<1?'hoje':n<2?'ontem':n<7?`há ${n} dias`:n<15?`há ${n} dias, já criou raiz`:n<30?`há ${n} dias, já pode tirar CPF`:`há ${n} dias, tombado como patrimônio histórico`};
+const prazo=p=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(p||'');if(!m)return'';const d=new Date(+m[1],m[2]-1,+m[3]),n=Math.round((d-dia(Date.now()))/864e5),t=d.toLocaleDateString('pt-BR',{day:'numeric',month:'long'});return n<0?`Venceu em ${t}`:n===0?'É para hoje':n===1?'É para amanhã':`Até ${t}`};
+const acha=s=>{const m=/(https?:\/\/|www\.)[^\s<>"]+/i.exec(s||'');if(!m)return'';const u=m[0].replace(/^www\./i,'https://www.').replace(/^http:/i,'https:');try{return new URL(u).href}catch{return''}};
+const nomeLink=u=>{const h=new URL(u).hostname.replace(/^www\./,'');return /instagram/.test(h)?'Ver no Instagram':/tiktok/.test(h)?'Ver no TikTok':/youtu/.test(h)?'Ver no YouTube':/pinterest|pin\.it/.test(h)?'Ver no Pinterest':'Abrir '+h};
+const sorteia=(a,x)=>{const b=a.filter(v=>v!==x);return b[Math.floor(Math.random()*b.length)]};
+const CORACAO='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20C5 15 2.500 11.500 2.500 8A4.800 4.800 0 0 1 12 6.500 4.800 4.800 0 0 1 21.500 8c0 3.500-2.500 7-9.500 12z"/></svg>';
+
+function toast(t,desfaz){clearTimeout(tt);const e=$('toast');e.firstElementChild.textContent=t;e.lastElementChild.hidden=!desfaz;e.lastElementChild.onclick=()=>{e.hidden=true;desfaz()};e.hidden=false;tt=setTimeout(()=>e.hidden=true,desfaz?7000:3500)}
+function erro(e){return e?.code==='invalid_argument'?'Não salvou. Quem é convidado precisa entrar como Editor para escrever aqui.':e?.code==='quota_exceeded'?'Não salvou: a lista encheu. Apague pedidos antigos.':'Não salvou. Confira a internet e tente de novo.'}
+async function grava(f,er,bt){
+  if(!db){const m='A lista ainda não abriu. Espere um instante e tente de novo.';er?(er.textContent=m,er.hidden=false):toast(m);return false}
+  if(bt)bt.disabled=true;
+  try{await f();return true}catch(e){const m=erro(e);er?(er.textContent=m,er.hidden=false):toast(m);return false}finally{if(bt)bt.disabled=false}
+}
+function sabeQuem(){if(eu)return true;$('quem').hidden=false;$('quem').scrollIntoView({block:'center'});toast('Primeiro, diga quem é você.');return false}
+
+function cartao(i){
+  const u=urgDe(i),fs=falas.filter(f=>f.item===i.id).sort((a,b)=>b.em-a.em),de=fs.filter(f=>f.tipo==='desculpa').length,co=fs.length-de,p=prazo(i.prazo),l=acha(i.link),meu=eu===i.dono;
+  const conta=[co&&`${co} ${co>1?'cobranças':'cobrança'}`,de&&`${de} ${de>1?'desculpas':'desculpa'}`].filter(Boolean).join(' e ');
+  return `<article class="n u${u}" data-id="${esc(i.id)}"><div class="g"><i aria-hidden="true">${[1,2,3,4].map(n=>`<s class="${n<=u?'on':''}"></s>`).join('')}</i>${rotulo(abaDe(i),u)}${p?`<span>${p}</span>`:''}</div>
+  <h3>${esc(i.titulo)}</h3>${i.obs?`<p class="obs">${esc(i.obs)}</p>`:''}${l?`<a class="lk" href="${esc(l)}" target="_blank" rel="noopener">${esc(nomeLink(l))}</a>`:''}
+  <p class="q">${aba==='todas'?esc(nomeAba(i))+'. ':''}Pedido ${i.por===i.dono?'por conta própria':i.por==='arthur'?'do Arthur':'da Bruna'}, ${idade(i.criado)}.</p>
+  ${fs[0]?`<div class="fl"><b>${fs[0].tipo==='desculpa'?'Desculpa':'Cobrança'} ${fs[0].por==='arthur'?'do Arthur':'da Bruna'}</b>${esc(fs[0].texto)}</div>${fs.length>1?`<p class="q">Até agora: ${conta}.</p>`:''}`:''}
+  <div class="pe"><button class="b go" data-a="feito">Feito</button><button class="b" data-a="${meu?'desculpa':'cobranca'}">${meu?'Dar desculpa':'Cobrar'}</button><button class="b" data-a="editar">Editar</button></div></article>`}
+
+function feita(i){
+  const n=+i.nota||0,avalia=eu&&eu!==i.dono;
+  const h=avalia?`<div class="no" role="group" aria-label="Nota">${[1,2,3,4,5].map(k=>`<button data-a="nota" data-n="${k}" class="${k<=n?'on':''}" aria-label="Nota ${k}" aria-pressed="${k===n}">${CORACAO}</button>`).join('')}</div>`:`<span>${n?`Nota ${n} de 5`:'Esperando a nota'}</span>`;
+  return `<div class="d" data-id="${esc(i.id)}"><div><strong>${esc(i.titulo)}</strong><p class="q">Feito ${idade(i.feito).split(',')[0]}, ${(n=>n<1?'no mesmo dia do pedido':n<2?'um dia depois do pedido':`${n} dias depois do pedido`)(Math.round((dia(i.feito)-dia(i.criado))/864e5))}</p></div>${h}<button class="b" data-a="reabrir">Reabrir</button></div>`}
+
+function desenha(){
+  const foco=document.activeElement,fk=foco?.dataset?.a&&[foco.closest('[data-id]')?.dataset.id,foco.dataset.a,foco.dataset.n];
+  document.body.className=dono;
+  for(const p of['bruna','arthur']){const n=itens.filter(i=>i.dono===p&&!i.feito).length,t=$('t-'+p);t.setAttribute('aria-selected',p===dono);t.lastElementChild.textContent=n;t.setAttribute('aria-label',`${NOME[p]}, ${n} em aberto`);$('s-'+p).toggleAttribute('hidden',p!==dono)}
+  $('h').textContent=dono==='arthur'?'Pendências do Arthur':'Pendências da Bruna';
+  $('novo').textContent=dono==='bruna'?(eu==='arthur'?'Pedir para a Bruna':'Novo pedido'):(eu==='bruna'?'Pedir para o Arthur':'Novo pedido');
+  $('quem').hidden=!!eu;$('eu').hidden=!eu;$('eu-t').textContent=eu?`Neste aparelho: ${NOME[eu]}`:'';
+  const la=listaAbas();if(aba!=='todas'&&!la.some(a=>a[0]===aba))aba='todas';
+  const abertas=doDono().filter(i=>!i.feito),q=$('busca').value.trim().toLowerCase();
+  if(pronto){const n=abertas.length,f=FRASE[dono];$('frase').textContent=n?`${n} em aberto: ${f[n<3?1:n<6?2:3]}`:f[0]}
+  $('abas').innerHTML=[['todas','Todas'],...la].map(([k,n])=>{const c=abertas.filter(i=>k==='todas'||abaDe(i)===k).length;return `<button class="b" data-aba="${esc(k)}" aria-pressed="${k===aba}">${esc(n)}${c?` (${c})`:''}</button>`}).join('')+(abas.some(a=>a.id===aba)?'<button class="b" id="ed-aba">Editar esta aba</button>':'')+'<button class="b" id="nova-aba">Criar aba</button>';
+  $('busca').hidden=abertas.length<8&&!q;
+  const ver=abertas.filter(i=>(aba==='todas'||abaDe(i)===aba)&&(!q||(i.titulo+' '+(i.obs||'')).toLowerCase().includes(q))).sort((a,b)=>urgDe(b)-urgDe(a)||a.criado-b.criado);
+  $('sorte').hidden=ver.length<2;
+  $('lista').innerHTML=ver.length?ver.map(cartao).join(''):!pronto?'':q?'<div class="vz"><h3>Nada com esse nome</h3><p>Tente outra palavra.</p></div>':dono==='bruna'?'<div class="vz"><h3>O fogão está frio</h3><p>Viu uma receita boa? Cole o link do Reel e faça o pedido.</p></div>':'<div class="vz"><h3>As ferramentas estão no lugar</h3><p>Alguma coisa quebrada ou por construir? Peça aqui.</p></div>';
+  const fe=doDono().filter(i=>i.feito&&(aba==='todas'||abaDe(i)===aba)).sort((a,b)=>b.feito-a.feito);
+  $('feitas').hidden=!fe.length;$('lf').innerHTML=(todas?fe:fe.slice(0,5)).map(feita).join('');$('mais').hidden=todas||fe.length<6;
+  $('placar').innerHTML=['bruna','arthur'].map(p=>{const f=itens.filter(i=>i.dono===p&&i.feito),n=f.filter(i=>i.nota),m=n.length?(n.reduce((s,i)=>s+ +i.nota,0)/n.length).toLocaleString('pt-BR',{maximumFractionDigits:1}):'–',c=t=>falas.filter(x=>x.tipo===t&&x.por===p&&itens.some(i=>i.id===x.item)).length;return `<div><h3>${NOME[p]}</h3>${[['Feitas',f.length],['Nota média',m],['Desculpas',c('desculpa')],['Cobranças',c('cobranca')]].map(([a,b])=>`<p>${a}<span class="f">${b}</span></p>`).join('')}</div>`}).join('');
+  if(fk&&!document.querySelector('dialog[open]')){const c=[...document.querySelectorAll('[data-id]')].find(e=>e.dataset.id===fk[0]);[...(c?.querySelectorAll('[data-a]')||[])].find(e=>e.dataset.a===fk[1]&&e.dataset.n===fk[2])?.focus({preventScroll:true})}
+}
+function vai(p,hash=true){dono=p;aba='todas';todas=false;$('busca').value='';desenha();if(hash)try{history.replaceState(null,'','#'+p)}catch{}}
+
+function urgencias(v){const k=$('p-aba').value;$('p-urg').innerHTML=[1,2,3,4].map(u=>`<label class="u${u}"><input type="radio" name="urg" id="p-u${u}" value="${u}" ${u===v?'checked':''}>${rotulo(k,u)}</label>`).join('')}
+const urgSel=()=>+(document.querySelector('[name=urg]:checked')?.value||2);
+function abreForm(i,v){
+  edit=i?.id||null;v=v||i||{};
+  $('dp-h').textContent=i?'Editar pedido':dono==='arthur'?'Pedido para o Arthur':'Pedido para a Bruna';
+  $('p-tit').value=v.titulo||'';$('p-tit').placeholder=EXEMPLO[dono];$('p-link').value=v.link||'';$('p-obs').value=v.obs||'';$('p-prazo').value=v.prazo||'';
+  $('p-aba').innerHTML=listaAbas().map(a=>`<option value="${esc(a[0])}">${esc(a[1])}</option>`).join('');
+  $('p-aba').value=i?abaDe(i):v.aba||(aba!=='todas'?aba:listaAbas()[0][0]);if(!$('p-aba').value)$('p-aba').selectedIndex=0;
+  urgencias(urgDe({urg:v.urg||2}));$('p-del').hidden=!i;$('p-er').hidden=true;$('dp').showModal()}
+const valores=()=>({titulo:$('p-tit').value.trim(),link:$('p-link').value.trim(),obs:$('p-obs').value.trim(),prazo:$('p-prazo').value,aba:$('p-aba').value,urg:urgSel()});
+function abreFala(i,tipo){fala={item:i.id,tipo};$('df-h').textContent=tipo==='desculpa'?'Dar uma desculpa':`Cobrar ${i.dono==='arthur'?'o Arthur':'a Bruna'}`;$('f-t').value=sorteia(FALAS[tipo][eu]);$('f-er').hidden=true;$('df').showModal()}
+function apaga(i){const {id,...c}=i;grava(()=>db.doc('itens/'+id).delete()).then(ok=>ok&&toast('Pedido apagado.',()=>grava(()=>db.doc('itens/'+id).set(c))))}
+
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b)vai(b.dataset.t)};
+document.querySelector('nav').onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)){vai(outro(dono));$('t-'+dono).focus()}};
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(NOME[h]&&h!==dono)vai(h,false)});
+$('quem').onclick=e=>{const b=e.target.closest('[data-eu]');if(!b)return;eu=b.dataset.eu;guarda('pend-eu',eu);desenha();toast(eu==='bruna'?'Oi, Bruna! Pode começar a cobrar.':'Oi, Arthur! Cadê o martelo?')};
+$('trocar').onclick=()=>{eu=null;desenha();$('quem').scrollIntoView({block:'center'})};
+$('novo').onclick=()=>{if(sabeQuem())abreForm()};
+$('sorte').onclick=()=>{const c=[...document.querySelectorAll('#lista .n')],s=c.flatMap(x=>Array(urgDe(itens.find(i=>i.id===x.dataset.id)||{})).fill(x)),x=s[Math.floor(Math.random()*s.length)];if(!x)return;c.forEach(y=>y.classList.remove('sorteado'));void x.offsetWidth;x.classList.add('sorteado');x.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>x.classList.remove('sorteado'),5000)};
+$('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.aba){aba=b.dataset.aba;todas=false;desenha();return}
+  edAba=b.id==='ed-aba'?abas.find(a=>a.id===aba):null;$('da-h').textContent=edAba?'Editar aba':'Nova aba';$('a-n').value=edAba?.nome||'';$('a-del').hidden=!edAba;$('a-er').hidden=true;$('da').showModal()};
+$('busca').oninput=desenha;$('mais').onclick=()=>{todas=true;desenha()};
+document.querySelector('main').addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const i=itens.find(x=>x.id===b.closest('[data-id]').dataset.id),a=b.dataset.a;if(!i||!sabeQuem())return;const r=()=>db.doc('itens/'+i.id);
+  if(a==='feito')grava(()=>r().update({feito:Date.now()}),null,b).then(ok=>ok&&toast(i.dono==='arthur'?'Feito! São José aprova.':'Feito! Já pode chamar para comer.',()=>grava(()=>r().update({feito:null}))));
+  else if(a==='reabrir')grava(()=>r().update({feito:null,nota:null}),null,b);
+  else if(a==='nota')grava(()=>r().update({nota:+b.dataset.n}));
+  else if(a==='editar')abreForm(i);else abreFala(i,a)});
+$('p-aba').onchange=()=>urgencias(urgSel());
+$('fp').onsubmit=async e=>{e.preventDefault();const v=valores(),er=$('p-er');er.hidden=true;
+  if(!v.titulo){er.textContent='Escreva qual é o pedido.';er.hidden=false;return}
+  if(v.link){const l=acha(v.link);if(!l){er.textContent='Não achei um link aí. Copie de novo, começando com https.';er.hidden=false;return}v.link=l}
+  const id=edit;if(await grava(()=>id?db.doc('itens/'+id).update(v):db.collection('itens').add({...v,dono,por:eu,criado:Date.now(),feito:null,nota:null}),er,$('p-ok'))){$('dp').close();toast(id?'Pedido atualizado.':`Pedido enviado para ${dono==='arthur'?'o Arthur':'a Bruna'}.`)}};
+$('p-del').onclick=()=>{const i=itens.find(x=>x.id===edit);$('dp').close();if(i)apaga(i)};
+$('f-outra').onclick=()=>{$('f-t').value=sorteia(FALAS[fala.tipo][eu],$('f-t').value)};
+$('ff').onsubmit=async e=>{e.preventDefault();const t=$('f-t').value.trim();if(!t)return;$('f-er').hidden=true;if(await grava(()=>db.collection('falas').add({...fala,por:eu,texto:t,em:Date.now()}),$('f-er'),$('f-ok'))){$('df').close();toast(fala.tipo==='desculpa'?'Desculpa protocolada.':'Cobrança enviada. Com carinho.')}};
+$('fa').onsubmit=async e=>{e.preventDefault();const nome=$('a-n').value.trim();if(!nome)return;$('a-er').hidden=true;let id=edAba?.id;if(await grava(async()=>{if(id)await db.doc('abas/'+id).update({nome});else id=(await db.collection('abas').add({dono,nome,criado:Date.now()})).id},$('a-er'),$('a-ok'))){$('da').close();if(abas.some(a=>a.id===id))aba=id;desenha()}};
+$('a-del').onclick=async()=>{const id=edAba.id;if(await grava(()=>db.doc('abas/'+id).delete(),$('a-er'),$('a-del'))){$('da').close();toast('Aba apagada. Os pedidos dela foram para Outras.')}};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+
+const avisa=t=>{$('aviso').textContent=t||'';$('aviso').hidden=!t};
+async function liga(){
+  const semLista=()=>{$('frase').textContent='A lista não abriu.';avisa('Entre na sua conta Claude e abra este link de novo para ver e escrever pedidos.')};
+  if(!window.claude?.use){semLista();return}
+  let relogio=setTimeout(()=>avisa('A lista está demorando para responder. Confira a internet; ela aparece assim que conectar.'),10000);
+  const parar=()=>{clearTimeout(relogio);relogio=0};
+  db=await window.claude.use('db').catch(()=>null);
+  if(!db){parar();semLista();return}
+  let ro=false;
+  const ouve=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));if(c==='itens'&&(s.docs.length||!s.metadata.fromCache)){pronto=true;if(!s.metadata.fromCache){parar();if(!ro)avisa('')}}desenha()},()=>{parar();avisa('A conexão com a lista caiu. Feche e abra a página de novo.')});
+  ouve('itens',v=>itens=v.filter(i=>NOME[i.dono]&&i.titulo));ouve('falas',v=>falas=v);ouve('abas',v=>abas=v.filter(a=>NOME[a.dono]&&a.nome));
+  const u=await window.claude.use('user').catch(()=>null);
+  if(u?.can&&await u.can('data.write').catch(()=>null)===false){ro=true;avisa('Você só consegue ver a lista. Peça para o Arthur mudar o seu convite para Editor.')}
+}
+function start(d={}){
+  d=d||{};const h=location.hash.slice(1),s=guarda('pend-eu');eu=NOME[d.eu]?d.eu:NOME[s]?s:null;dono=NOME[d.dono]?d.dono:NOME[h]?h:eu||'bruna';aba=d.aba||'todas';
+  desenha();if(d.form)abreForm(null,d.form),edit=d.edit||null,$('p-del').hidden=!edit;liga()}
+hot?.snapshot?.(()=>({eu,dono,aba,edit,form:$('dp').open?valores():null}));
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
