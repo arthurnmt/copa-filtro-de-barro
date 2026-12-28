@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Pendências do casal</title>
-<meta name="claude:search" content="Lista de pendências compartilhada de um casal, com uma aba para cada um. Um pede receitas com link e o outro pede consertos e construções, cada pedido com ordem de urgência, prazo, cobranças e desculpas bem-humoradas. Visual ilustrado: cozinha rosa de um lado, oficina de madeira do outro. Também serve como quadro de tarefas, to-do list a dois.">
+<meta name="claude:search" content="Lista de pendências compartilhada de um casal, com uma aba para cada um. Um pede receitas com link e o outro pede consertos e construções, cada pedido com ordem de urgência, prazo, cobranças e desculpas bem-humoradas. Quem cobra decide se aceita a desculpa, e tudo vira pontos num placar. Só um cria, confirma e avalia as tarefas do outro. Visual ilustrado: cozinha rosa de um lado, oficina de madeira do outro. Também serve como quadro de tarefas, to-do list a dois.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
 <style>
@@ -57,7 +57,7 @@ body.arthur #hero .txt{background:var(--wall);border-radius:12px;box-shadow:0 0 
   <div class="txt">
     <h1 id="h">Pendências da Bruna</h1>
     <p id="frase">Abrindo a lista…</p>
-    <div class="acts"><button class="b go" id="novo">Novo pedido</button><button class="b" id="sorte">Sortear a próxima</button></div>
+    <div class="acts"><button class="b go" id="novo">Adicionar tarefa</button><button class="b" id="sorte">Sortear a próxima</button></div>
   </div>
 
   <svg id="s-bruna" viewBox="0 0 480 250" role="img" aria-label="Cozinha com panela no fogo, celular com receita, filtro de barro e um lírio amarelo na prateleira">
@@ -119,12 +119,13 @@ body.arthur #hero .txt{background:var(--wall);border-radius:12px;box-shadow:0 0 
 </div></header>
 
 <style>
-#quem,#aviso{margin-top:20px;padding:16px;border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+#quem,#aviso,#julgar{margin-top:20px;padding:16px;border-radius:12px;background:var(--card);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 #quem h2{font-size:21px}
 main{padding-block:4px 48px}
 #abas{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 14px}
 #abas .b[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 #abas .b{padding-inline:14px}#nova-aba,#ed-aba{border-style:dashed}
+#so{margin-bottom:16px}#nova-tar{display:block;margin-bottom:16px;overflow-wrap:anywhere}@media(max-width:679px){#nova-tar{width:100%}}
 #busca{width:100%;margin-bottom:16px}
 input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card)}
 #lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:26px 18px;padding-top:12px;align-items:start}
@@ -136,7 +137,8 @@ input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:2px so
 .g i{display:inline-flex;gap:3px;align-items:flex-end}.g i s{width:7px;height:16px;border-radius:2px;background:var(--line)}.g i s.on{background:var(--u)}
 .q{font-size:15px;overflow-wrap:anywhere}.obs{white-space:pre-wrap;overflow-wrap:anywhere}
 .lk{display:flex;align-items:center;min-height:44px;color:var(--act);font-weight:700;text-underline-offset:3px}
-.fl{margin:0;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:15px;overflow-wrap:anywhere}.fl b{display:block;font-size:14px}
+.fl{margin:0;padding:10px 12px;background:var(--bg);border-radius:10px;font-size:15px;overflow-wrap:anywhere}.fl b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;font-size:14px}
+.re{margin:8px 0 0 12px;padding-top:8px;border-top:2px solid var(--line)}.fl .pe{margin-top:10px}.fl .b{background:var(--card)}.fl .go{background:var(--act)}.d .fl{flex:1 1 100%}
 .pe{display:flex;flex-wrap:wrap;gap:8px}.pe .b{padding-inline:12px}.pe .go{flex:1 1 auto}
 .sorteado{animation:sj .5s 3;outline:4px solid var(--act);outline-offset:4px}@keyframes sj{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
 .vz{grid-column:1/-1;padding:28px 20px;border:3px dashed var(--line);border-radius:14px;text-align:center}.vz h3{font-size:24px;margin-bottom:6px}
@@ -148,7 +150,10 @@ input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:2px so
 <main class="w">
   <section id="quem" hidden><h2>Quem está com o celular?</h2><div class="acts"><button class="b go" data-eu="bruna">Sou a Bruna</button><button class="b go" data-eu="arthur">Sou o Arthur</button></div></section>
   <p id="aviso" role="status" hidden></p>
+  <div id="julgar" role="status" hidden><strong id="j-t"></strong><button class="b go" id="j-ver">Ver e decidir</button></div>
   <div id="abas" role="group" aria-label="Abas de pedidos"></div>
+  <button class="b go" id="nova-tar">Adicionar tarefa</button>
+  <p id="so" class="q" hidden></p>
   <input id="busca" type="search" placeholder="Procurar um pedido" aria-label="Procurar um pedido" hidden>
   <div id="lista"></div>
   <section id="feitas" hidden><h2>Já feitas</h2><div id="lf"></div><button class="b" id="mais" hidden>Ver todas</button></section>
@@ -158,10 +163,20 @@ input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:2px so
 footer{background:var(--edge);color:#fff;padding-block:32px 40px}
 footer h2{font-size:30px;margin-bottom:14px}
 #placar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-#placar h3{font-size:20px;margin-bottom:6px}#placar p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:2px solid #ffffff55;padding:6px 0}#placar .f{font-size:26px}
+#placar h3{font-size:20px;margin-bottom:6px}#placar p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:2px solid #ffffff55;padding:6px 0}#placar .f{font-size:24px;white-space:nowrap}
+#placar .tot{font-size:52px;line-height:1;margin-bottom:8px}#placar .tot small{font-size:18px}#lider{margin-bottom:18px;font-size:17px;font-weight:700}
+#regras{margin-top:22px;max-width:640px}#regras summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}#regras ul{margin:0;padding-left:20px}#regras li{margin-bottom:6px}
 #eu{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}footer .b{border-color:#fff;color:#fff}footer :focus-visible{outline-color:#fff}
 </style>
-<footer><div class="w"><h2>Placar do casal</h2><div id="placar"></div><div id="eu"><span id="eu-t"></span><button class="b" id="trocar">Trocar</button></div></div></footer>
+<footer><div class="w"><h2>Placar do casal</h2><p id="lider"></p><div id="placar"></div>
+  <details id="regras"><summary>Como os pontos funcionam</summary><ul>
+    <li>Só a Bruna cria, edita e confirma as tarefas do Arthur. Só o Arthur faz isso nas da Bruna.</li>
+    <li>Tarefa feita: quanto menos urgente, mais vale. São 20, 15, 10 ou 5 pontos, da menos urgente à mais urgente.</li>
+    <li>Nota de quem pediu: 2 pontos por coração, até 10.</li>
+    <li>Cobrança: menos 5 pontos. Só dá para cobrar cada tarefa uma vez por dia.</li>
+    <li>Desculpa: vale uma por cobrança. Enquanto não é julgada, os 5 pontos ficam suspensos.</li>
+    <li>Quem cobrou decide. Se aceitar, a cobrança é anulada. Se recusar, os 5 pontos são perdidos.</li>
+  </ul></details><div id="eu"><span id="eu-t"></span><button class="b" id="trocar">Trocar</button></div></div></footer>
 
 <style>
 dialog{width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:0;border-radius:16px;padding:20px 18px;background:var(--bg);color:var(--ink)}
@@ -179,7 +194,7 @@ textarea{min-height:84px;resize:vertical;display:block}
 #toast button{min-height:44px;border:0;background:none;text-decoration:underline;font-weight:700;cursor:pointer}
 </style>
 <dialog id="dp" aria-labelledby="dp-h"><form id="fp">
-  <h2 id="dp-h">Novo pedido</h2>
+  <h2 id="dp-h">Nova tarefa</h2>
   <div><label for="p-tit">Qual é o pedido?</label><input id="p-tit" maxlength="120" required autocomplete="off"></div>
   <div><label for="p-link">Link do vídeo ou da receita (opcional)</label><input id="p-link" inputmode="url" autocomplete="off" placeholder="Cole aqui o link do Reel"></div>
   <div><label for="p-aba">Aba</label><select id="p-aba"></select></div>
@@ -217,9 +232,10 @@ const FALAS={
  cobranca:{bruna:['Passando só para dizer que eu não esqueci.','São José já teria terminado isso numa tarde.','Estou só olhando. Com carinho. Mas olhando.','O prazo venceu e a minha paciência está na validade.','Quer que eu chame um profissional? Foi o que pensei.','Sem conserto, sem sobremesa.','Era hoje. E ontem também era.'],
   arthur:['Meu estômago mandou lembranças.','Sonhei com esse prato. Acordei sem ele.','Já vi o vídeo onze vezes. Estou pronto.','Prometo lavar a louça. Com testemunha.','Tem um homem com fome do outro lado desta tela.','Só passei para saber se o forno já está quente.','Eu levo os ingredientes. É só dizer sim.']}};
 const FRASE={bruna:['Nenhum pedido. O Arthur deve estar doente.','sob controle na cozinha.','a fila do fogão está andando?','melhor comprar outra panela.'],arthur:['Nada pendente. Muito suspeito.','dá para fazer antes do café.','hora de achar o martelo.','São José, valei-me!']};
+const PT=[0,20,15,10,5],PC=5,PN=2;
 const guarda=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 
-let eu=null,dono='bruna',aba='todas',db=null,itens=[],falas=[],abas=[],pronto=false,podeEscrever=true,todas=false,edit=null,fala=null,edAba=null,tt=0;
+let eu=null,dono='bruna',aba='todas',db=null,itens=[],falas=[],abas=[],pronto=false,podeEscrever=true,todas=false,edit=null,fala=null,edAba=null,tt=0,ehDono=null,brunaEntrou=false,travado=false;
 const doDono=()=>itens.filter(i=>i.dono===dono);
 const listaAbas=(d=dono)=>{const f=FIXAS[d],c=abas.filter(a=>a.dono===d).sort((a,b)=>a.criado-b.criado).map(a=>[a.id,a.nome]);return [...f.slice(0,-1),...c,f.at(-1)]};
 const nomeAba=i=>(listaAbas(i.dono).find(a=>a[0]===i.aba)||['','Outras'])[1];
@@ -244,38 +260,60 @@ async function grava(f,er,bt){
 }
 function sabeQuem(){if(eu)return true;$('quem').hidden=false;$('quem').scrollIntoView({block:'center'});toast('Primeiro, diga quem é você.');return false}
 
+// Cada desculpa responde a uma cobrança; quem cobrou aceita (anula) ou recusa (vale).
+const art=(p,a,b)=>p==='arthur'?a+'o Arthur':b+'a Bruna';
+const resposta=c=>falas.filter(f=>f.tipo==='desculpa'&&f.cobranca===c.id).sort((a,b)=>a.em-b.em)[0];
+const situ=c=>{const d=resposta(c);return !d?'aberta':d.aceita===true?'anulada':d.aceita===false?'recusada':'julgar'};
+const cobrancas=i=>falas.filter(f=>f.tipo==='cobranca'&&f.item===i.id&&f.por!==i.dono).sort((a,b)=>b.em-a.em);
+const plural=(n,a,b)=>`${n} ${n===1?a:b}`,sinal=n=>n<0?'−'+-n:n?'+'+n:'0';
+const valor=i=>PT[urgDe(i)],rendeu=i=>valor(i)+PN*(+i.nota||0);
+function conta(p){
+  const meus=itens.filter(i=>i.dono===p),fe=meus.filter(i=>i.feito),st=meus.flatMap(cobrancas).map(situ),n=x=>st.filter(s=>s===x).length;
+  const r={feitas:fe.length,pf:fe.reduce((s,i)=>s+valor(i),0),pn:fe.reduce((s,i)=>s+PN*(+i.nota||0),0),valendo:n('aberta')+n('recusada'),anuladas:n('anulada'),julgar:n('julgar')};
+  r.total=r.pf+r.pn-PC*r.valendo;return r}
+function bloco(c,i){
+  const d=resposta(c),s=situ(c),selo={aberta:`menos ${PC} pontos`,recusada:`menos ${PC} pontos`,anulada:'anulada',julgar:'em julgamento'}[s];
+  return `<div class="fl"><b><span>Cobrança ${art(c.por,'d','d')}</span><span>${selo}</span></b>${esc(c.texto)}${d?`<div class="re"><b><span>Desculpa ${art(d.por,'d','d')}</span><span>${{anulada:'aceita',recusada:'recusada'}[s]||''}</span></b>${esc(d.texto)}</div>`:''}${s!=='julgar'?'':eu===c.por?`<div class="pe"><button class="b go" data-a="aceita" data-n="${esc(d.id)}">Aceitar</button><button class="b" data-a="recusa" data-n="${esc(d.id)}">Não aceitar</button></div>`:`<p class="q">Esperando ${art(c.por,'','')} decidir.</p>`}</div>`}
+const paraJulgar=()=>eu?itens.flatMap(i=>cobrancas(i).filter(c=>c.por===eu&&situ(c)==='julgar')):[];
+
+const paraConfirmar=()=>eu?itens.filter(i=>i.dono!==eu&&!i.feito&&i.aviso):[];
+
 function cartao(i){
-  const u=urgDe(i),fs=falas.filter(f=>f.item===i.id).sort((a,b)=>b.em-a.em),de=fs.filter(f=>f.tipo==='desculpa').length,co=fs.length-de,p=prazo(i.prazo),l=acha(i.link),meu=eu===i.dono;
-  const conta=[co&&`${co} ${co>1?'cobranças':'cobrança'}`,de&&`${de} ${de>1?'desculpas':'desculpa'}`].filter(Boolean).join(' e ');
+  const u=urgDe(i),cs=cobrancas(i),ver=cs.filter((c,k)=>k<2||situ(c)==='julgar'),resto=cs.length-ver.length,p=prazo(i.prazo),l=acha(i.link),meu=eu===i.dono,hoje=cs.some(c=>dias(c.em)<1),livre=cs.some(c=>situ(c)==='aberta');
   return `<article class="n u${u}" data-id="${esc(i.id)}"><div class="g"><i aria-hidden="true">${[1,2,3,4].map(n=>`<s class="${n<=u?'on':''}"></s>`).join('')}</i>${rotulo(abaDe(i),u)}${p?`<span>${p}</span>`:''}</div>
   <h3>${esc(i.titulo)}</h3>${i.obs?`<p class="obs">${esc(i.obs)}</p>`:''}${l?`<a class="lk" href="${esc(l)}" target="_blank" rel="noopener">${esc(nomeLink(l))}</a>`:''}
-  <p class="q">${aba==='todas'?esc(nomeAba(i))+'. ':''}Pedido ${i.por===i.dono?'por conta própria':i.por==='arthur'?'do Arthur':'da Bruna'}, ${idade(i.criado)}.</p>
-  ${fs[0]?`<div class="fl"><b>${fs[0].tipo==='desculpa'?'Desculpa':'Cobrança'} ${fs[0].por==='arthur'?'do Arthur':'da Bruna'}</b>${esc(fs[0].texto)}</div>${fs.length>1?`<p class="q">Até agora: ${conta}.</p>`:''}`:''}
-  <div class="pe"><button class="b go" data-a="feito">Feito</button><button class="b" data-a="${meu?'desculpa':'cobranca'}">${meu?'Dar desculpa':'Cobrar'}</button><button class="b" data-a="editar">Editar</button></div></article>`}
+  <p class="q">${aba==='todas'?esc(nomeAba(i))+'. ':''}Pedido ${i.por===i.dono?'por conta própria':i.por==='arthur'?'do Arthur':'da Bruna'}, ${idade(i.criado)}. Vale ${valor(i)} pontos.</p>
+  ${ver.map(c=>bloco(c,i)).join('')}${resto?`<p class="q">E mais ${plural(resto,'cobrança antiga','cobranças antigas')}.</p>`:''}
+  ${i.aviso?`<div class="fl"><b>${meu?'Você avisou que terminou':`${art(i.dono,'','')[0].toUpperCase()+art(i.dono,'','').slice(1)} avisou que terminou`}</b>${meu?`Falta ${art(outro(i.dono),'','')} confirmar.`:'Confira antes de confirmar.'}</div>`:''}
+  <div class="pe">${meu?`<button class="b ${i.aviso?'':'go'}" data-a="${i.aviso?'desavisa':'avisa'}">${i.aviso?'Cancelar aviso':'Avisar que terminei'}</button>`:`<button class="b go" data-a="feito">${i.aviso?'Confirmar que está feito':'Está feito'}</button>${i.aviso?'<button class="b" data-a="ainda">Ainda não</button>':''}`}${!meu?`<button class="b" data-a="cobranca" ${hoje?'disabled':''}>${hoje?'Já cobrado hoje':'Cobrar'}</button>`:livre?'<button class="b" data-a="desculpa">Dar desculpa</button>':''}${meu?'':'<button class="b" data-a="editar">Editar</button>'}</div></article>`}
 
 function feita(i){
   const n=+i.nota||0,avalia=eu&&eu!==i.dono;
   const h=avalia?`<div class="no" role="group" aria-label="Nota">${[1,2,3,4,5].map(k=>`<button data-a="nota" data-n="${k}" class="${k<=n?'on':''}" aria-label="Nota ${k}" aria-pressed="${k===n}">${CORACAO}</button>`).join('')}</div>`:`<span>${n?`Nota ${n} de 5`:'Esperando a nota'}</span>`;
-  return `<div class="d" data-id="${esc(i.id)}"><div><strong>${esc(i.titulo)}</strong><p class="q">Feito ${idade(i.feito).split(',')[0]}, ${(n=>n<1?'no mesmo dia do pedido':n<2?'um dia depois do pedido':`${n} dias depois do pedido`)(Math.round((dia(i.feito)-dia(i.criado))/864e5))}</p></div>${h}<button class="b" data-a="reabrir">Reabrir</button></div>`}
+  return `<div class="d" data-id="${esc(i.id)}"><div><strong>${esc(i.titulo)}</strong><p class="q">Feito ${idade(i.feito).split(',')[0]}, ${(n=>n<1?'no mesmo dia do pedido':n<2?'um dia depois do pedido':`${n} dias depois do pedido`)(Math.round((dia(i.feito)-dia(i.criado))/864e5))}. Rendeu ${rendeu(i)} pontos${n?'':', fora a nota'}.</p></div>${h}${eu===i.dono?'':'<button class="b" data-a="reabrir">Reabrir</button>'}${cobrancas(i).filter(c=>situ(c)==='julgar').map(c=>bloco(c,i)).join('')}</div>`}
 
 function desenha(){
   const foco=document.activeElement,fk=foco?.dataset?.a&&[foco.closest('[data-id]')?.dataset.id,foco.dataset.a,foco.dataset.n];
   document.body.className=dono;
   for(const p of['bruna','arthur']){const n=itens.filter(i=>i.dono===p&&!i.feito).length,t=$('t-'+p);t.setAttribute('aria-selected',p===dono);t.lastElementChild.textContent=n;t.setAttribute('aria-label',`${NOME[p]}, ${n} em aberto`);$('s-'+p).toggleAttribute('hidden',p!==dono)}
   $('h').textContent=dono==='arthur'?'Pendências do Arthur':'Pendências da Bruna';
-  $('novo').textContent=dono==='bruna'?(eu==='arthur'?'Pedir para a Bruna':'Novo pedido'):(eu==='bruna'?'Pedir para o Arthur':'Novo pedido');
-  $('quem').hidden=!!eu;$('eu').hidden=!eu;$('eu-t').textContent=eu?`Neste aparelho: ${NOME[eu]}`:'';
+  const minha=eu===dono;$('quem').hidden=!!eu;$('eu').hidden=!eu;$('trocar').hidden=travado;$('novo').hidden=$('nova-tar').hidden=minha;$('so').hidden=!minha;$('so').textContent=dono==='arthur'?'Só a Bruna cria, edita e confirma as suas tarefas.':'Só o Arthur cria, edita e confirma as suas tarefas.';$('eu-t').textContent=eu?(travado?`Você entrou com a conta ${art(eu,'d','d')}`:`Neste aparelho: ${NOME[eu]}`):'';
   const la=listaAbas();if(aba!=='todas'&&!la.some(a=>a[0]===aba))aba='todas';
+  $('nova-tar').textContent=aba==='todas'?'Adicionar tarefa':`Adicionar tarefa em ${la.find(a=>a[0]===aba)[1]}`;
   const abertas=doDono().filter(i=>!i.feito),q=$('busca').value.trim().toLowerCase();
   if(pronto){const n=abertas.length,f=FRASE[dono];$('frase').textContent=n?`${n} em aberto: ${f[n<3?1:n<6?2:3]}`:f[0]}
   $('abas').innerHTML=[['todas','Todas'],...la].map(([k,n])=>{const c=abertas.filter(i=>k==='todas'||abaDe(i)===k).length;return `<button class="b" data-aba="${esc(k)}" aria-pressed="${k===aba}">${esc(n)}${c?` (${c})`:''}</button>`}).join('')+(abas.some(a=>a.id===aba)?'<button class="b" id="ed-aba">Editar esta aba</button>':'')+'<button class="b" id="nova-aba">Criar aba</button>';
   $('busca').hidden=abertas.length<8&&!q;
   const ver=abertas.filter(i=>(aba==='todas'||abaDe(i)===aba)&&(!q||(i.titulo+' '+(i.obs||'')).toLowerCase().includes(q))).sort((a,b)=>urgDe(b)-urgDe(a)||a.criado-b.criado);
   $('sorte').hidden=ver.length<2;
-  $('lista').innerHTML=ver.length?ver.map(cartao).join(''):!pronto?'':q?'<div class="vz"><h3>Nada com esse nome</h3><p>Tente outra palavra.</p></div>':dono==='bruna'?'<div class="vz"><h3>O fogão está frio</h3><p>Viu uma receita boa? Cole o link do Reel e faça o pedido.</p></div>':'<div class="vz"><h3>As ferramentas estão no lugar</h3><p>Alguma coisa quebrada ou por construir? Peça aqui.</p></div>';
+  $('lista').innerHTML=ver.length?ver.map(cartao).join(''):!pronto?'':q?'<div class="vz"><h3>Nada com esse nome</h3><p>Tente outra palavra.</p></div>':minha?`<div class="vz"><h3>${dono==='bruna'?'O fogão está frio':'As ferramentas estão no lugar'}</h3><p>Quando ${art(outro(dono),'','')} pedir alguma coisa, aparece aqui.</p></div>`:dono==='bruna'?'<div class="vz"><h3>O fogão está frio</h3><p>Viu uma receita boa? Toque em Adicionar tarefa e cole o link do Reel.</p></div>':'<div class="vz"><h3>As ferramentas estão no lugar</h3><p>Falta alguma coisa? Toque em Adicionar tarefa, logo acima.</p></div>';
   const fe=doDono().filter(i=>i.feito&&(aba==='todas'||abaDe(i)===aba)).sort((a,b)=>b.feito-a.feito);
   $('feitas').hidden=!fe.length;$('lf').innerHTML=(todas?fe:fe.slice(0,5)).map(feita).join('');$('mais').hidden=todas||fe.length<6;
-  $('placar').innerHTML=['bruna','arthur'].map(p=>{const f=itens.filter(i=>i.dono===p&&i.feito),n=f.filter(i=>i.nota),m=n.length?(n.reduce((s,i)=>s+ +i.nota,0)/n.length).toLocaleString('pt-BR',{maximumFractionDigits:1}):'–',c=t=>falas.filter(x=>x.tipo===t&&x.por===p&&itens.some(i=>i.id===x.item)).length;return `<div><h3>${NOME[p]}</h3>${[['Feitas',f.length],['Nota média',m],['Desculpas',c('desculpa')],['Cobranças',c('cobranca')]].map(([a,b])=>`<p>${a}<span class="f">${b}</span></p>`).join('')}</div>`}).join('');
+  const k={bruna:conta('bruna'),arthur:conta('arthur')},dif=k.bruna.total-k.arthur.total;
+  $('lider').textContent=!dif?'Empate. Ninguém pode reclamar de ninguém.':`${dif>0?'A Bruna':'O Arthur'} está ${plural(Math.abs(dif),'ponto','pontos')} na frente.`;
+  $('placar').innerHTML=['bruna','arthur'].map(p=>{const c=k[p];return `<div><h3>${NOME[p]}</h3><div class="f tot">${c.total<0?'−'+-c.total:c.total} <small>${Math.abs(c.total)===1?'ponto':'pontos'}</small></div>${[[`Feitas (${c.feitas})`,sinal(c.pf)],['Notas',sinal(c.pn)],[`Cobranças (${c.valendo})`,sinal(-PC*c.valendo)],['Anuladas',c.anuladas],['Em julgamento',c.julgar]].map(([a,b])=>`<p>${a}<span class="f">${b}</span></p>`).join('')}</div>`}).join('');
+  const pj=paraJulgar().length,pc=paraConfirmar().length;$('julgar').hidden=!(pj+pc);
+  if(pj+pc)$('j-t').textContent=`${[pc&&plural(pc,'tarefa','tarefas'),pj&&plural(pj,'desculpa','desculpas')].filter(Boolean).join(' e ')} ${art(outro(eu),'d','d')} ${pj+pc===1?'espera':'esperam'} a sua decisão.`;
   if(fk&&!document.querySelector('dialog[open]')){const c=[...document.querySelectorAll('[data-id]')].find(e=>e.dataset.id===fk[0]);[...(c?.querySelectorAll('[data-a]')||[])].find(e=>e.dataset.a===fk[1]&&e.dataset.n===fk[2])?.focus({preventScroll:true})}
 }
 function vai(p,hash=true){dono=p;aba='todas';todas=false;$('busca').value='';desenha();if(hash)try{history.replaceState(null,'','#'+p)}catch{}}
@@ -284,13 +322,13 @@ function urgencias(v){const k=$('p-aba').value;$('p-urg').innerHTML=[1,2,3,4].ma
 const urgSel=()=>+(document.querySelector('[name=urg]:checked')?.value||2);
 function abreForm(i,v){
   edit=i?.id||null;v=v||i||{};
-  $('dp-h').textContent=i?'Editar pedido':dono==='arthur'?'Pedido para o Arthur':'Pedido para a Bruna';
+  $('dp-h').textContent=i?'Editar pedido':dono==='arthur'?'Nova tarefa para o Arthur':'Nova tarefa para a Bruna';
   $('p-tit').value=v.titulo||'';$('p-tit').placeholder=EXEMPLO[dono];$('p-link').value=v.link||'';$('p-obs').value=v.obs||'';$('p-prazo').value=v.prazo||'';
   $('p-aba').innerHTML=listaAbas().map(a=>`<option value="${esc(a[0])}">${esc(a[1])}</option>`).join('');
   $('p-aba').value=i?abaDe(i):v.aba||(aba!=='todas'?aba:listaAbas()[0][0]);if(!$('p-aba').value)$('p-aba').selectedIndex=0;
   urgencias(urgDe({urg:v.urg||2}));$('p-del').hidden=!i;$('p-er').hidden=true;$('dp').showModal()}
 const valores=()=>({titulo:$('p-tit').value.trim(),link:$('p-link').value.trim(),obs:$('p-obs').value.trim(),prazo:$('p-prazo').value,aba:$('p-aba').value,urg:urgSel()});
-function abreFala(i,tipo){fala={item:i.id,tipo};$('df-h').textContent=tipo==='desculpa'?'Dar uma desculpa':`Cobrar ${i.dono==='arthur'?'o Arthur':'a Bruna'}`;$('f-t').value=sorteia(FALAS[tipo][eu]);$('f-er').hidden=true;$('df').showModal()}
+function abreFala(i,tipo){const c=tipo==='desculpa'&&cobrancas(i).find(c=>situ(c)==='aberta');if(tipo==='desculpa'&&!c)return;fala={item:i.id,tipo,...(c?{cobranca:c.id,aceita:null}:{})};$('f-l').textContent=c?`Resposta para: “${c.texto}”`:'Use a sorteada ou escreva a sua';$('df-h').textContent=tipo==='desculpa'?'Dar uma desculpa':`Cobrar ${i.dono==='arthur'?'o Arthur':'a Bruna'}`;$('f-t').value=sorteia(FALAS[tipo][eu]);$('f-er').hidden=true;$('df').showModal()}
 function apaga(i){const {id,...c}=i;grava(()=>db.doc('itens/'+id).delete()).then(ok=>ok&&toast('Pedido apagado.',()=>grava(()=>db.doc('itens/'+id).set(c))))}
 
 document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-t]');if(b)vai(b.dataset.t)};
@@ -298,30 +336,40 @@ document.querySelector('nav').onkeydown=e=>{if(/^Arrow(Left|Right)$/.test(e.key)
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(NOME[h]&&h!==dono)vai(h,false)});
 $('quem').onclick=e=>{const b=e.target.closest('[data-eu]');if(!b)return;eu=b.dataset.eu;guarda('pend-eu',eu);desenha();toast(eu==='bruna'?'Oi, Bruna! Pode começar a cobrar.':'Oi, Arthur! Cadê o martelo?')};
 $('trocar').onclick=()=>{eu=null;desenha();$('quem').scrollIntoView({block:'center'})};
-$('novo').onclick=()=>{if(sabeQuem())abreForm()};
+$('novo').onclick=$('nova-tar').onclick=()=>{if(sabeQuem()&&eu!==dono)abreForm()};
 $('sorte').onclick=()=>{const c=[...document.querySelectorAll('#lista .n')],s=c.flatMap(x=>Array(urgDe(itens.find(i=>i.id===x.dataset.id)||{})).fill(x)),x=s[Math.floor(Math.random()*s.length)];if(!x)return;c.forEach(y=>y.classList.remove('sorteado'));void x.offsetWidth;x.classList.add('sorteado');x.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setTimeout(()=>x.classList.remove('sorteado'),5000)};
 $('abas').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.aba){aba=b.dataset.aba;todas=false;desenha();return}
   edAba=b.id==='ed-aba'?abas.find(a=>a.id===aba):null;$('da-h').textContent=edAba?'Editar aba':'Nova aba';$('a-n').value=edAba?.nome||'';$('a-del').hidden=!edAba;$('a-er').hidden=true;$('da').showModal()};
 $('busca').oninput=desenha;$('mais').onclick=()=>{todas=true;desenha()};
 document.querySelector('main').addEventListener('click',e=>{
-  const b=e.target.closest('[data-a]');if(!b)return;const i=itens.find(x=>x.id===b.closest('[data-id]').dataset.id),a=b.dataset.a;if(!i||!sabeQuem())return;const r=()=>db.doc('itens/'+i.id);
-  if(a==='feito')grava(()=>r().update({feito:Date.now()}),null,b).then(ok=>ok&&toast(i.dono==='arthur'?'Feito! São José aprova.':'Feito! Já pode chamar para comer.',()=>grava(()=>r().update({feito:null}))));
-  else if(a==='reabrir')grava(()=>r().update({feito:null,nota:null}),null,b);
+  const b=e.target.closest('[data-a]');if(!b)return;const i=itens.find(x=>x.id===b.closest('[data-id]').dataset.id),a=b.dataset.a;if(!i||!sabeQuem())return;
+  // O dono da tarefa só avisa e se desculpa; o resto é do outro.
+  if((eu===i.dono)!==['avisa','desavisa','desculpa'].includes(a)){toast(`Isso só ${art(eu===i.dono?outro(i.dono):i.dono,'','')} pode fazer.`);return}
+  const r=()=>db.doc('itens/'+i.id);
+  if(a==='feito')grava(()=>r().update({feito:Date.now()}),null,b).then(ok=>ok&&toast(`Feito! Mais ${valor(i)} pontos. `+(i.dono==='arthur'?'São José aprova.':'Já pode chamar para comer.'),()=>grava(()=>r().update({feito:null}))));
+  else if(a==='avisa')grava(()=>r().update({aviso:Date.now()}),null,b).then(ok=>ok&&toast(`Aviso enviado. Agora ${art(outro(eu),'','')} confirma.`));
+  else if(a==='desavisa'||a==='ainda')grava(()=>r().update({aviso:null}),null,b);
+  else if(a==='reabrir')grava(()=>r().update({feito:null,nota:null,aviso:null}),null,b);
   else if(a==='nota')grava(()=>r().update({nota:+b.dataset.n}));
+  else if(a==='aceita'||a==='recusa'){const d=()=>db.doc('falas/'+b.dataset.n);grava(()=>d().update({aceita:a==='aceita'}),null,b).then(ok=>ok&&toast(a==='aceita'?'Desculpa aceita. Cobrança anulada.':`Desculpa recusada. Menos ${PC} para ${art(i.dono,'','')}.`,()=>grava(()=>d().update({aceita:null}))))}
   else if(a==='editar')abreForm(i);else abreFala(i,a)});
+$('j-ver').onclick=()=>{vai(outro(eu));todas=true;desenha();(document.querySelector('[data-a=aceita]')?.closest('.fl')||document.querySelector('[data-a=ainda]')?.closest('.n'))?.scrollIntoView({block:'center'})};
 $('p-aba').onchange=()=>urgencias(urgSel());
 $('fp').onsubmit=async e=>{e.preventDefault();const v=valores(),er=$('p-er');er.hidden=true;
+  if(eu===dono){er.textContent=`Só ${art(outro(dono),'','')} pode criar ou editar as suas tarefas.`;er.hidden=false;return}
   if(!v.titulo){er.textContent='Escreva qual é o pedido.';er.hidden=false;return}
   if(v.link){const l=acha(v.link);if(!l){er.textContent='Não achei um link aí. Copie de novo, começando com https.';er.hidden=false;return}v.link=l}
   const id=edit;if(await grava(()=>id?db.doc('itens/'+id).update(v):db.collection('itens').add({...v,dono,por:eu,criado:Date.now(),feito:null,nota:null}),er,$('p-ok'))){$('dp').close();toast(id?'Pedido atualizado.':`Pedido enviado para ${dono==='arthur'?'o Arthur':'a Bruna'}.`)}};
 $('p-del').onclick=()=>{const i=itens.find(x=>x.id===edit);$('dp').close();if(i)apaga(i)};
 $('f-outra').onclick=()=>{$('f-t').value=sorteia(FALAS[fala.tipo][eu],$('f-t').value)};
-$('ff').onsubmit=async e=>{e.preventDefault();const t=$('f-t').value.trim();if(!t)return;$('f-er').hidden=true;if(await grava(()=>db.collection('falas').add({...fala,por:eu,texto:t,em:Date.now()}),$('f-er'),$('f-ok'))){$('df').close();toast(fala.tipo==='desculpa'?'Desculpa protocolada.':'Cobrança enviada. Com carinho.')}};
+$('ff').onsubmit=async e=>{e.preventDefault();const t=$('f-t').value.trim();if(!t)return;$('f-er').hidden=true;if(await grava(()=>db.collection('falas').add({...fala,por:eu,texto:t,em:Date.now()}),$('f-er'),$('f-ok'))){$('df').close();toast(fala.tipo==='desculpa'?`Desculpa enviada. Agora ${art(outro(eu),'','')} decide.`:`Cobrança enviada: menos ${PC} para ${art(outro(eu),'','')}.`)}};
 $('fa').onsubmit=async e=>{e.preventDefault();const nome=$('a-n').value.trim();if(!nome)return;$('a-er').hidden=true;let id=edAba?.id;if(await grava(async()=>{if(id)await db.doc('abas/'+id).update({nome});else id=(await db.collection('abas').add({dono,nome,criado:Date.now()})).id},$('a-er'),$('a-ok'))){$('da').close();if(abas.some(a=>a.id===id))aba=id;desenha()}};
 $('a-del').onclick=async()=>{const id=edAba.id;if(await grava(()=>db.doc('abas/'+id).delete(),$('a-er'),$('a-del'))){$('da').close();toast('Aba apagada. Os pedidos dela foram para Outras.')}};
 document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 
 const avisa=t=>{$('aviso').textContent=t||'';$('aviso').hidden=!t};
+// Com a conta da Bruna dentro, cada conta fica presa ao próprio nome e o Trocar some.
+function trava(){const q=ehDono===false?'bruna':ehDono&&brunaEntrou?'arthur':null;if(!q)return;travado=true;eu=q;desenha()}
 async function liga(){
   const semLista=()=>{$('frase').textContent='A lista não abriu.';avisa('Entre na sua conta Claude e abra este link de novo para ver e escrever pedidos.')};
   if(!window.claude?.use){semLista();return}
@@ -333,7 +381,11 @@ async function liga(){
   const ouve=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));if(c==='itens'&&(s.docs.length||!s.metadata.fromCache)){pronto=true;if(!s.metadata.fromCache){parar();if(!ro)avisa('')}}desenha()},()=>{parar();avisa('A conexão com a lista caiu. Feche e abra a página de novo.')});
   ouve('itens',v=>itens=v.filter(i=>NOME[i.dono]&&i.titulo));ouve('falas',v=>falas=v);ouve('abas',v=>abas=v.filter(a=>NOME[a.dono]&&a.nome));
   const u=await window.claude.use('user').catch(()=>null);
-  if(u?.can&&await u.can('data.write').catch(()=>null)===false){ro=true;avisa('Você só consegue ver a lista. Peça para o Arthur mudar o seu convite para Editor.')}
+  if(u?.isOwner)ehDono=await u.isOwner().catch(()=>null);
+  const le=u?.can&&await u.can('data.write').catch(()=>null)===false;let anotou=le;
+  db.collection('contas').onSnapshot(s=>{brunaEntrou=s.docs.some(d=>d.id==='bruna');if(ehDono===false&&!brunaEntrou&&!anotou&&!s.metadata.fromCache){anotou=true;db.doc('contas/bruna').set({entrou:Date.now()}).catch(()=>{})}trava()},()=>{});
+  trava();
+  if(le){ro=true;avisa('Você só consegue ver a lista. Peça para o Arthur mudar o seu convite para Editor.')}
 }
 function start(d={}){
   d=d||{};const h=location.hash.slice(1),s=guarda('pend-eu');eu=NOME[d.eu]?d.eu:NOME[s]?s:null;dono=NOME[d.dono]?d.dono:NOME[h]?h:eu||'bruna';aba=d.aba||'todas';
