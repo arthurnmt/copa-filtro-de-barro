@@ -39,6 +39,7 @@ body:not(.fora) #abertura{display:none}
 #ab{position:relative;width:100%;max-width:420px;align-self:start}
 #ab>*{display:grid;gap:12px;padding:18px;border-radius:16px;background:#fff;box-shadow:0 5px 0 #4a102640}
 #ab #abrir{display:block;width:100%;min-height:60px;padding:12px;border:0;background:var(--act);color:#fff;font:800 24px/1 Grandstander,"Trebuchet MS",sans-serif;cursor:pointer}
+#ab .pin{font:800 30px/1 Grandstander,"Trebuchet MS",sans-serif;letter-spacing:.42em;text-indent:.42em;text-align:center;min-height:60px}
 #ab h2{font-size:25px}.dois{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .dois button{min-height:76px;border:0;border-radius:12px;cursor:pointer;font:800 24px/1 Grandstander,"Trebuchet MS",sans-serif;color:var(--ink)}
 .dois [data-q=bruna]{background:#f7a8c0}.dois [data-q=arthur]{background:#e0a44c}
@@ -84,9 +85,9 @@ body:not(.fora) #abertura{display:none}
     <form id="ab-s" hidden>
       <h2 id="s-h">Oi!</h2><p id="s-p"></p>
       <input class="u" id="s-u" name="username" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
-      <div><label for="s-1" id="s-l">Sua senha</label><input id="s-1" type="password" required minlength="6" maxlength="100"></div>
-      <div id="s-d"><label for="s-2">Repita a senha</label><input id="s-2" type="password" maxlength="100" autocomplete="new-password"></div>
-      <label class="ver"><input type="checkbox" id="s-v">Mostrar a senha</label>
+      <div><label for="s-1" id="s-l">Seu PIN</label><input class="pin" id="s-1" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6"></div>
+      <div id="s-d"><label for="s-2">Repita o PIN</label><input class="pin" id="s-2" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="new-password"></div>
+      <label class="ver"><input type="checkbox" id="s-v">Mostrar os números</label>
       <p class="er" id="s-er" role="alert" hidden></p>
       <button class="b go" id="s-ok">Entrar</button><button class="volta" type="button" id="s-volta">Não sou eu</button>
     </form>
@@ -456,21 +457,22 @@ async function liga(){
     const ouve=(c,f)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({...d.data(),id:d.id})));if(c==='itens'&&(s.docs.length||!s.metadata.fromCache)){pronto=true;if(!s.metadata.fromCache){clearTimeout(relogio);avisa('')}}desenha()},caiu);
     ouve('itens',v=>itens=v.filter(i=>NOME[i.dono]&&i.titulo));ouve('falas',v=>falas=v);ouve('abas',v=>abas=v.filter(a=>NOME[a.dono]&&a.nome));
   }
-  // Primeira vez: cria a senha e deixa a marca em contas/<quem>. Depois disso, só entra quem souber a senha.
+  // Primeira vez: cria o PIN e deixa a marca em contas/<quem>. Depois disso, só entra quem souber o PIN.
   async function pergunta(q){
     quer=q;passo('ab-e','Só um instante…');
     try{nova=!(await F.getDoc(ref('contas/'+q))).exists()}catch{passo('ab-e','Não consegui abrir. Confira a internet e abra a página de novo.');return}
     $('s-h').textContent=nova?`Primeira vez, ${NOME[q]}!`:`Oi, ${NOME[q]}!`;
-    $('s-p').textContent=nova?'Crie a sua senha, com 6 letras ou números no mínimo. Ela vale para sempre, então não conte para ninguém e não esqueça.':'Digite a sua senha para entrar.';
-    $('s-l').textContent=nova?'Crie a sua senha':'Sua senha';$('s-1').autocomplete=nova?'new-password':'current-password';$('s-u').value=NOME[q];
-    $('s-d').hidden=!nova;$('s-ok').textContent=nova?'Criar senha e entrar':'Entrar';$('s-volta').textContent=`Não sou ${art(q,'','')}`;
+    $('s-p').textContent=nova?'Crie o seu PIN de 6 números. Ele vale para sempre, então não conte para ninguém e não esqueça.':'Digite o seu PIN para entrar.';
+    $('s-l').textContent=nova?'Crie o seu PIN':'Seu PIN';$('s-1').autocomplete=nova?'new-password':'current-password';$('s-u').value=NOME[q];
+    $('s-d').hidden=!nova;$('s-ok').textContent=nova?'Criar PIN e entrar':'Entrar';$('s-volta').textContent=`Não sou ${art(q,'','')}`;
     $('s-1').value=$('s-2').value='';$('s-er').hidden=true;$('s-v').checked=false;$('s-v').onchange();passo('ab-s');$('s-1').focus()}
   $('abrir').onclick=()=>{const q=guarda('copa-eu');if(NOME[q])pergunta(q);else{passo('ab-q');$('q-h').focus()}};
   $('ab-q').onclick=e=>{const b=e.target.closest('[data-q]');if(b)pergunta(b.dataset.q)};
   $('s-volta').onclick=()=>passo('ab-q');
   $('ab-s').onsubmit=async e=>{e.preventDefault();const p=$('s-1').value,q=quer,er=t=>{$('s-er').textContent=t;$('s-er').hidden=false};$('s-er').hidden=true;
-    if(p.length<6)return er('A senha precisa de 6 letras ou números no mínimo.');
-    if(nova&&p!==$('s-2').value)return er('As duas senhas estão diferentes.');
+    if(!/^\d{6}$/.test(p))return er('O PIN tem 6 números.');
+    if(nova&&/^(\d)\1{5}$|^123456$|^654321$/.test(p))return er('Esse é fácil demais de adivinhar. Escolha outro.');
+    if(nova&&p!==$('s-2').value)return er('Os dois PINs estão diferentes.');
     $('s-ok').disabled=true;
     try{
       await A.setPersistence(auth,A.browserSessionPersistence);
@@ -479,9 +481,11 @@ async function liga(){
       else await A.signInWithEmailAndPassword(auth,EMAIL(q),p);
       guarda('copa-eu',q);$('s-1').value=$('s-2').value='';
       if(!eu)abre(q)
-    }catch(x){er({'auth/invalid-credential':'Senha errada. Tente de novo.','auth/wrong-password':'Senha errada. Tente de novo.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos.','auth/weak-password':'Senha fraca demais. Tente uma maior.'}[x.code]||'Não consegui entrar. Confira a internet e tente de novo.')}
-    finally{$('s-ok').disabled=false}};
-  // Recarregar a página não pede a senha de novo; fechar e abrir pede.
+    }catch(x){er({'auth/invalid-credential':'PIN errado. Tente de novo.','auth/wrong-password':'PIN errado. Tente de novo.','auth/too-many-requests':'Muitas tentativas. Espere alguns minutos.','auth/weak-password':'O sistema não aceitou esse PIN. Tente outro.'}[x.code]||'Não consegui entrar. Confira a internet e tente de novo.')}
+    finally{$('s-ok').disabled=false;if(!eu&&!nova){$('s-1').value='';$('s-1').focus()}}};
+  // Só números. No sexto, o site segue sozinho.
+  for(const x of['s-1','s-2'])$(x).oninput=()=>{const v=$(x).value=$(x).value.replace(/\D/g,'').slice(0,6);if(v.length<6||$('s-ok').disabled)return;if(nova&&x==='s-1')$('s-2').focus();else $('ab-s').requestSubmit()};
+  // Recarregar a página não pede o PIN de novo; fechar e abrir pede.
   const quemE=u=>['bruna','arthur'].find(q=>u?.email===EMAIL(q));
   await auth.authStateReady();const ja=quemE(auth.currentUser);
   if(ja)abre(ja);else passo('abrir');
